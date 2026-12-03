@@ -11,6 +11,11 @@ export const strings = {
     pending: (n: number) => `${n} en attente`,
     presets: 'Remplir le formulaire :',
     presetNames: ['Profil qualifié', 'Profil junior (EN)', 'E-mail sans @', 'Poste inconnu', 'Doublon'],
+    more: 'Autres scénarios',
+    sections: ['Lancer le script', 'Envoyer une candidature', 'Provoquer un incident', 'Démo'],
+    processMenu: 'Depuis le menu de la feuille',
+    hourlyHint: 'Comme le déclencheur horaire',
+    outage: 'Make en panne',
     hoodTitle: 'Le circuit',
     hoodIdle: 'Quatre candidatures attendent dans la feuille. Lancez le traitement depuis le menu « Automatisation » ou le bouton du scénario, puis suivez-les dans Make, Zapier et Gmail.',
     hoodLast: (p: number, s: number, err: number, a: number, r: number) =>
@@ -46,6 +51,11 @@ export const strings = {
     pending: (n: number) => `${n} waiting`,
     presets: 'Fill the form:',
     presetNames: ['Qualified profile', 'Junior profile (EN)', 'E-mail without @', 'Unknown position', 'Duplicate'],
+    more: 'More scenarios',
+    sections: ['Run the script', 'Send an application', 'Cause an incident', 'Demo'],
+    processMenu: 'From the sheet’s menu',
+    hourlyHint: 'Like the hourly trigger',
+    outage: 'Make is down',
     hoodTitle: 'The circuit',
     hoodIdle: 'Four applications are waiting in the sheet. Start the processing from the “Automatisation” menu or the scenario button, then follow them in Make, Zapier and Gmail.',
     hoodLast: (p: number, s: number, err: number, a: number, r: number) =>

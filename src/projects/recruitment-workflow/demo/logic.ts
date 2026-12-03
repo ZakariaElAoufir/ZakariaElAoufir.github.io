@@ -217,7 +217,15 @@ export function submitForm(e: Engine, a: Answer) {
 export function dashboard(e: Engine) {
   const sum = (k: keyof RunRow) => e.runs.reduce((s, r) => s + (r[k] as number), 0);
   const processed = sum('processed');
+  // the "Jour / Traitées" table that feeds the column chart: applications processed per calendar day
+  const days = new Map<string, number>();
+  for (const r of e.runs) {
+    const d = new Date(r.date);
+    const key = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    days.set(key, (days.get(key) ?? 0) + r.processed);
+  }
   return {
+    days: [...days.entries()],
     executions: e.runs.length, processed,
     qualificationRate: processed ? sum('qualified') / processed : 0,
     errorRate: processed ? sum('errors') / processed : 0,
