@@ -1,0 +1,1 @@
+Deep learning model that classifies retinal OCT images into four categories (CNV, DME, DRUSEN, NORMAL), using transfer learning from MobileNetV2. Trained on more than 76,000 images, it reaches 89.5% accuracy on the test set; a Streamlit app lets you use it on an image.

@@ -1,0 +1,10 @@
+sequenceDiagram
+  actor U as User
+  participant S as Streamlit (app.py)
+  participant M as best_model.keras
+  Note over S,M: at start-up, load_model once (st.cache_resource)
+  U->>S: drops a JPG or PNG image
+  S->>S: RGB, 224 × 224, ÷ 255, batch of 1
+  S->>M: model.predict
+  M-->>S: 4 probabilities
+  S-->>U: predicted class (argmax), confidence, probability of each class

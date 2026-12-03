@@ -1,0 +1,112 @@
+/* OCT demo: a browser frame in the site's pixel style around the real Streamlit look of app.py. */
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
+.ocd .wide { --w: min(1280px, calc(100vw - 2 * var(--margin))); width: var(--w); margin-left: calc((100% - var(--w)) / 2); }
+.ocd .window { background: var(--deep); box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
+.ocd .window.max { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; box-shadow: none; }
+.ocd .window.max .st { flex: 1; height: auto; }
+body.demo-locked { overflow: hidden; }
+
+.ocd .chrome { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--deep); }
+.ocd .chrome .dots { display: flex; gap: 6px; }
+.ocd .chrome .dots i { width: 10px; height: 10px; background: var(--line); }
+.ocd .chrome .url { flex: 1; padding: 6px 12px; background: var(--night); color: var(--ash); font: 500 14px/1 var(--display); }
+
+/* sample images: portfolio-side help, kept inside the window so they follow it full screen */
+.ocd .suggest { display: flex; align-items: center; gap: 16px; padding: 12px 14px 14px; background: var(--deep); border-top: 4px solid var(--night); }
+.ocd .suggest p { flex: none; font: 600 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent-text); }
+.ocd .suggest .list { display: flex; flex-wrap: wrap; gap: 10px; }
+.ocd .suggest button { position: relative; padding: 4px; background: var(--night); border: 0; cursor: pointer; clip-path: var(--pix); transition: background .2s, transform .2s; }
+.ocd .suggest button img { display: block; width: 56px; height: 56px; }
+.ocd .suggest button span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; background: rgba(18, 18, 47, .85); color: var(--ivory); font: 600 12px/1.2 var(--display); }
+.ocd .suggest button:hover { background: var(--accent); transform: translateY(-2px); }
+.ocd .suggest button.on { background: var(--accent-text); }
+.ocd .suggest button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+
+/* the Streamlit look: light theme, Source Sans, centered column, red accents */
+.ocd .st { --st-text: #31333f; --st-soft: rgba(49, 51, 63, .6); --st-line: rgba(49, 51, 63, .2); --st-red: #ff4b4b; --st-side: #f0f2f6;
+  position: relative; height: clamp(620px, 80vh, 900px); overflow-y: auto; background: #fff; color: var(--st-text);
+  font: 400 16px/1.6 "Source Sans 3", "Segoe UI", sans-serif; scrollbar-width: thin; }
+.ocd .st button { font: inherit; }
+.ocd .st p { margin: 0 0 16px; }
+.ocd .st-top { position: sticky; top: 0; z-index: 2; height: 38px; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; font-size: 14px; color: var(--st-soft); pointer-events: none; }
+.ocd .run { display: inline-flex; align-items: center; gap: 8px; }
+.ocd .run i { width: 14px; height: 14px; border: 2px solid var(--st-line); border-top-color: var(--st-red); border-radius: 50%; animation: ocd-spin .8s linear infinite; }
+@keyframes ocd-spin { to { transform: rotate(360deg); } }
+.ocd .st-main { max-width: 736px; margin: 0 auto; padding: 30px 16px 60px; }
+.ocd .st h1 { font: 700 44px/1.2 "Source Sans 3", "Segoe UI", sans-serif; letter-spacing: -.01em; margin: 0 0 18px; color: var(--st-text); text-transform: none; text-shadow: none; }
+.ocd .st h3 { font: 600 28px/1.2 "Source Sans 3", "Segoe UI", sans-serif; margin: 26px 0 14px; color: var(--st-text); text-transform: none; }
+.ocd .st-label { font-size: 14px; margin-bottom: 6px !important; }
+.ocd .drop { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--st-side); border-radius: 8px; border: 1px dashed transparent; transition: border-color .15s; }
+.ocd .drop.over { border-color: var(--st-red); }
+.ocd .drop .cloud { width: 36px; height: 36px; flex: none; fill: rgba(49, 51, 63, .55); }
+.ocd .drop div { flex: 1; display: flex; flex-direction: column; line-height: 1.35; }
+.ocd .drop b { font-weight: 400; }
+.ocd .drop small { font-size: 14px; color: var(--st-soft); }
+.ocd .st-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; background: #fff; border: 1px solid var(--st-line); border-radius: 8px; color: var(--st-text); cursor: pointer; transition: border-color .15s, color .15s; }
+.ocd .st-btn:hover { border-color: var(--st-red); color: var(--st-red); }
+.ocd .st-btn:focus-visible { outline: 2px solid var(--st-red); outline-offset: 2px; }
+.ocd .file { display: flex; align-items: center; gap: 14px; padding: 12px 8px 12px 16px; font-size: 16px; }
+.ocd .file svg { width: 26px; height: 26px; fill: rgba(49, 51, 63, .6); flex: none; }
+.ocd .file small { font-size: 14px; color: var(--st-soft); }
+.ocd .file button { margin-left: auto; width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; font-size: 22px; line-height: 1; color: var(--st-text); cursor: pointer; }
+.ocd .file button:hover { background: var(--st-side); }
+.ocd .shot { margin: 8px 0 0; }
+.ocd .shot img { display: block; width: 100%; height: auto; border-radius: 8px; image-rendering: auto; }
+.ocd .shot figcaption { margin-top: 8px; text-align: center; font-size: 14px; color: var(--st-soft); }
+.ocd .res p { margin-bottom: 14px; }
+.ocd .notice { margin: 14px 0 0 !important; padding: 10px 14px; background: var(--deep); color: var(--ivory); font: 400 14px/1.45 var(--text); clip-path: var(--pix); }
+
+/* under the hood: what app.py does with the image */
+.ocd .hood { margin-top: 40px; }
+.ocd .hood h2 { font: 700 26px/1.1 var(--display); text-transform: uppercase; text-shadow: 3px 3px 0 var(--accent-dark); }
+.ocd .hood > p { color: var(--ash); margin: 8px 0 22px; max-width: 80ch; }
+.ocd .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.ocd .step { position: relative; background: var(--deep); padding: 18px 16px 20px; box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); transition: background .25s; }
+.ocd .step:not(:last-child)::after { content: ""; position: absolute; right: -20px; top: 34px; width: 16px; height: 4px; background: var(--line); }
+.ocd .step.done { background: var(--raise); box-shadow: 0 -4px 0 var(--accent-text), 0 4px 0 var(--accent-text), -4px 0 0 var(--accent-text), 4px 0 0 var(--accent-text); }
+.ocd .step .n { font: 700 14px/1 var(--display); color: var(--accent-text); }
+.ocd .step h3 { font: 600 16px/1.2 var(--display); text-transform: uppercase; margin: 8px 0; }
+.ocd .step p { font-size: 14px; line-height: 1.45; color: var(--ash); }
+.ocd .step code { font: 500 13px/1.4 var(--display); color: var(--ivory); overflow-wrap: anywhere; }
+
+.ocd .panels { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; margin-top: 26px; }
+.ocd .panel { background: var(--night); padding: 20px 22px 22px; box-shadow: 0 -4px 0 var(--line), 0 4px 0 var(--line), -4px 0 0 var(--line), 4px 0 0 var(--line); }
+.ocd .panel h3 { font: 600 16px/1.2 var(--display); text-transform: uppercase; color: var(--accent-text); margin-bottom: 14px; }
+.ocd .verdict { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 15px; color: var(--ash); }
+.ocd .verdict b { color: var(--ivory); font-family: var(--display); }
+.ocd .verdict strong { padding: 6px 12px; font: 700 14px/1 var(--display); text-transform: uppercase; clip-path: var(--pix); }
+.ocd .verdict.ok strong { background: #2f7a55; color: #e8fff2; }
+.ocd .verdict.ko strong { background: #a8432f; color: #fff1ec; }
+.ocd .bars { display: grid; gap: 12px; }
+.ocd .bar { display: grid; grid-template-columns: 70px 1fr 74px; align-items: center; gap: 12px; font-size: 14px; }
+.ocd .bar .c { font: 600 14px/1 var(--display); }
+.ocd .bar .track { height: 14px; background: var(--deep); }
+.ocd .bar .track i { display: block; height: 100%; min-width: 2px; background: var(--line); transition: width .5s var(--ease); }
+.ocd .bar.lead .track i { background: var(--accent-text); }
+.ocd .bar.truth .c::after { content: " ◆"; color: #7fd3a6; font-size: 11px; }
+.ocd .bar .v { text-align: right; font: 600 14px/1 var(--display); color: var(--ash); }
+.ocd .bar.lead .v { color: var(--ivory); }
+.ocd .bars.idle .v { color: var(--line); }
+.ocd .hint { margin-top: 16px; font-size: 14px; color: var(--ash); }
+.ocd .kpi { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.ocd .kpi b { font: 700 40px/1 var(--display); color: var(--accent-text); white-space: nowrap; }
+.ocd .kpi span { font-size: 14px; line-height: 1.4; color: var(--ash); }
+.ocd table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ocd caption { caption-side: top; text-align: left; padding-bottom: 8px; color: var(--ash); font-size: 13px; }
+.ocd th, .ocd td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--deep); }
+.ocd th { font: 600 13px/1.2 var(--display); text-transform: uppercase; color: var(--accent-text); }
+.ocd td { font: 500 14px/1.2 var(--display); }
+.ocd tr.best td { background: var(--deep); color: var(--ivory); }
+.ocd .note { margin-top: 18px; padding: 12px 16px; background: var(--night); font-size: 14px; color: var(--ash); }
+.ocd .note b { color: var(--ivory); font-weight: 500; }
+
+@media (max-width: 1240px) {
+  .ocd .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ocd .step:nth-child(3)::after { display: none; }
+  .ocd .panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ocd .run i, .ocd .bar .track i { animation: none; transition: none; }
+}

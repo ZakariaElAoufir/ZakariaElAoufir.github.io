@@ -1,0 +1,10 @@
+flowchart TD
+  A[Jeu Kaggle<br/>train 76 515 · val 21 861 · test 10 933] --> B[image_dataset_from_directory<br/>224 × 224, lots de 16]
+  B --> C[Rescaling 1/255<br/>mélange et préchargement]
+  C --> D[MobileNetV2 gelé<br/>poids ImageNet]
+  D --> E[GlobalAveragePooling2D<br/>puis Dropout 0,2]
+  E --> F[Dense 4, softmax]
+  F --> G{Perte de validation<br/>en baisse ?}
+  G -->|oui| F
+  G -->|non pendant 2 époques| H[Poids de la meilleure époque]
+  H --> I[Test : 89,5 %<br/>best_model.keras]

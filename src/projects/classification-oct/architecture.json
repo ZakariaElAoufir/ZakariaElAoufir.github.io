@@ -1,0 +1,420 @@
+{
+  "overview": {
+    "width": 1220,
+    "height": 420,
+    "nodeHeight": 96,
+    "nodeWidth": 250,
+    "nodes": [
+      {
+        "id": "data",
+        "x": 10,
+        "y": 40,
+        "logo": "database",
+        "title": {
+          "fr": "Jeu Kaggle",
+          "en": "Kaggle dataset"
+        },
+        "subtitle": {
+          "fr": "109 309 images OCT",
+          "en": "109,309 OCT images"
+        }
+      },
+      {
+        "id": "colab",
+        "x": 330,
+        "y": 40,
+        "logo": "python",
+        "title": {
+          "fr": "Notebook Colab",
+          "en": "Notebook Colab"
+        },
+        "subtitle": {
+          "fr": "tf.data, 224 × 224, ÷ 255",
+          "en": "tf.data, 224 × 224, ÷ 255"
+        }
+      },
+      {
+        "id": "train",
+        "x": 650,
+        "y": 40,
+        "logo": "vectors",
+        "title": {
+          "fr": "MobileNetV2",
+          "en": "MobileNetV2"
+        },
+        "subtitle": {
+          "fr": "base gelée + Dense(4)",
+          "en": "frozen base + Dense(4)"
+        }
+      },
+      {
+        "id": "user",
+        "x": 10,
+        "y": 270,
+        "logo": "user",
+        "title": {
+          "fr": "Navigateur",
+          "en": "Browser"
+        },
+        "subtitle": {
+          "fr": "dépose une image",
+          "en": "drops an image"
+        }
+      },
+      {
+        "id": "app",
+        "x": 330,
+        "y": 270,
+        "logo": "streamlit",
+        "title": {
+          "fr": "app.py",
+          "en": "app.py"
+        },
+        "subtitle": {
+          "fr": "Streamlit, même prétraitement",
+          "en": "Streamlit, same preprocessing"
+        }
+      },
+      {
+        "id": "model",
+        "x": 650,
+        "y": 270,
+        "logo": "document",
+        "title": {
+          "fr": "best_model.keras",
+          "en": "best_model.keras"
+        },
+        "subtitle": {
+          "fr": "modèle entraîné, 9,7 Mo",
+          "en": "trained model, 9.7 MB"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "from": "data",
+        "to": "colab",
+        "path": "M260 88H330",
+        "label": {
+          "fr": "kagglehub",
+          "en": "kagglehub"
+        },
+        "labelX": 295,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "colab",
+        "to": "train",
+        "path": "M580 88H650",
+        "label": {
+          "fr": "fit, 4 époques",
+          "en": "fit, 4 epochs"
+        },
+        "labelX": 615,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "train",
+        "to": "model",
+        "path": "M775 136V270",
+        "label": {
+          "fr": "model.save",
+          "en": "model.save"
+        },
+        "labelX": 840,
+        "labelY": 203,
+        "once": true
+      },
+      {
+        "from": "user",
+        "to": "app",
+        "path": "M260 318H330",
+        "label": {
+          "fr": "image",
+          "en": "image"
+        },
+        "labelX": 295,
+        "labelY": 290,
+        "once": false
+      },
+      {
+        "from": "model",
+        "to": "app",
+        "path": "M650 318H580",
+        "label": {
+          "fr": "load_model",
+          "en": "load_model"
+        },
+        "labelX": 615,
+        "labelY": 290,
+        "once": false
+      }
+    ],
+    "caption": {
+      "fr": "En haut, l’entraînement, fait une fois dans Google Colab ; en bas, l’application, qui charge le modèle enregistré et refait le même prétraitement sur chaque image déposée. En pointillés : le fichier produit par l’entraînement.",
+      "en": "Top: training, done once in Google Colab. Bottom: the app, which loads the saved model and repeats the same preprocessing on each dropped image. Dashed: the file training produces."
+    }
+  },
+  "stack": [
+    {
+      "name": {
+        "fr": "Données",
+        "en": "Data"
+      },
+      "items": [
+        {
+          "name": "Kaggle",
+          "logo": "database",
+          "note": {
+            "fr": "jeu OCT étiqueté, déjà découpé",
+            "en": "labelled OCT set, already split"
+          }
+        },
+        {
+          "name": "tf.data",
+          "logo": "filter",
+          "note": {
+            "fr": "lots de 16, préchargement",
+            "en": "batches of 16, prefetch"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Modèle",
+        "en": "Model"
+      },
+      "items": [
+        {
+          "name": "TensorFlow / Keras",
+          "logo": "python",
+          "note": {
+            "fr": "Keras 3, format .keras",
+            "en": "Keras 3, .keras format"
+          }
+        },
+        {
+          "name": "MobileNetV2",
+          "logo": "vectors",
+          "note": {
+            "fr": "pré-entraîné sur ImageNet",
+            "en": "pre-trained on ImageNet"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Application",
+        "en": "App"
+      },
+      "items": [
+        {
+          "name": "Streamlit",
+          "logo": "streamlit",
+          "note": {
+            "fr": "dépôt d’image et résultats",
+            "en": "image upload and results"
+          }
+        },
+        {
+          "name": "Pillow, NumPy",
+          "logo": "python",
+          "note": {
+            "fr": "lecture et prétraitement",
+            "en": "reading and preprocessing"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Environnement",
+        "en": "Environment"
+      },
+      "items": [
+        {
+          "name": "Google Colab",
+          "logo": "python",
+          "note": {
+            "fr": "entraînement sur GPU",
+            "en": "GPU training"
+          }
+        },
+        {
+          "name": "Git",
+          "logo": "git",
+          "note": {
+            "fr": "dépôt public",
+            "en": "public repository"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "entrainement",
+      "title": {
+        "fr": "De l’image brute au modèle",
+        "en": "From raw image to model"
+      },
+      "caption": {
+        "fr": "Le notebook lit les trois dossiers du jeu de données, normalise les images et n’entraîne que la tête ajoutée au-dessus de MobileNetV2. L’arrêt anticipé garde les poids de la meilleure époque.",
+        "en": "The notebook reads the dataset’s three folders, normalises the images and trains only the head added on top of MobileNetV2. Early stopping keeps the weights of the best epoch."
+      }
+    },
+    {
+      "id": "prediction",
+      "title": {
+        "fr": "Une prédiction dans l’application",
+        "en": "A prediction in the app"
+      },
+      "caption": {
+        "fr": "Le modèle est chargé une seule fois grâce au cache de Streamlit ; chaque image déposée suit le même prétraitement qu’à l’entraînement.",
+        "en": "The model is loaded once thanks to Streamlit’s cache; each dropped image goes through the same preprocessing as in training."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "title": {
+        "fr": "L’apprentissage par transfert",
+        "en": "Transfer learning"
+      },
+      "why": {
+        "fr": "MobileNetV2 sait déjà reconnaître des formes et des textures grâce à ImageNet : seuls 5 124 paramètres sont à apprendre, ce qui tient dans le temps et la mémoire de Colab.",
+        "en": "MobileNetV2 already recognises shapes and textures from ImageNet: only 5,124 parameters have to be learned, which fits Colab’s time and memory."
+      },
+      "alternative": {
+        "fr": "Entraîner un réseau convolutif depuis zéro.",
+        "en": "Training a convolutional network from scratch."
+      },
+      "tradeoff": {
+        "fr": "Les caractéristiques restent génériques, ce qui plafonne la précision tant que la base reste gelée.",
+        "en": "The features stay generic, which caps accuracy as long as the base stays frozen."
+      }
+    },
+    {
+      "title": {
+        "fr": "MobileNetV2 plutôt qu’un réseau plus lourd",
+        "en": "MobileNetV2 rather than a heavier network"
+      },
+      "why": {
+        "fr": "2,3 millions de paramètres et un modèle de 9,7 Mo : l’application prédit vite, même sans GPU.",
+        "en": "2.3 million parameters and a 9.7 MB model: the app predicts quickly, even without a GPU."
+      },
+      "alternative": {
+        "fr": "ResNet50 ou VGG16, plus gros.",
+        "en": "ResNet50 or VGG16, larger."
+      },
+      "tradeoff": {
+        "fr": "Moins de capacité pour distinguer les cas difficiles.",
+        "en": "Less capacity to tell difficult cases apart."
+      }
+    },
+    {
+      "title": {
+        "fr": "Un pipeline tf.data économe en mémoire",
+        "en": "A memory-friendly tf.data pipeline"
+      },
+      "why": {
+        "fr": "Les 76 515 images d’entraînement sont lues au fil de l’eau, par lots de 16 avec préchargement, sans saturer la RAM de Colab.",
+        "en": "The 76,515 training images are streamed in batches of 16 with prefetching, without filling Colab’s RAM."
+      },
+      "alternative": {
+        "fr": "Charger tout le jeu en mémoire.",
+        "en": "Loading the whole set into memory."
+      },
+      "tradeoff": {
+        "fr": "De petits lots rendent chaque époque plus longue.",
+        "en": "Small batches make each epoch longer."
+      }
+    },
+    {
+      "title": {
+        "fr": "L’arrêt anticipé",
+        "en": "Early stopping"
+      },
+      "why": {
+        "fr": "L’entraînement s’arrête quand la perte de validation ne baisse plus pendant 2 époques, et revient aux meilleurs poids.",
+        "en": "Training stops when the validation loss stops falling for 2 epochs, and returns to the best weights."
+      },
+      "alternative": {
+        "fr": "Un nombre d’époques fixe.",
+        "en": "A fixed number of epochs."
+      },
+      "tradeoff": {
+        "fr": "L’arrêt arrive tôt, ici après 4 époques.",
+        "en": "It stops early, here after 4 epochs."
+      }
+    },
+    {
+      "title": {
+        "fr": "Streamlit pour l’application",
+        "en": "Streamlit for the app"
+      },
+      "why": {
+        "fr": "Une cinquantaine de lignes suffisent pour déposer une image et afficher les résultats, et st.cache_resource ne charge le modèle qu’une fois.",
+        "en": "About fifty lines are enough to drop an image and show the results, and st.cache_resource loads the model only once."
+      },
+      "alternative": {
+        "fr": "Une API Flask ou FastAPI avec une interface à part.",
+        "en": "A Flask or FastAPI API with a separate interface."
+      },
+      "tradeoff": {
+        "fr": "Peu de contrôle sur la mise en page.",
+        "en": "Little control over the layout."
+      }
+    },
+    {
+      "title": {
+        "fr": "Le même prétraitement des deux côtés",
+        "en": "The same preprocessing on both sides"
+      },
+      "why": {
+        "fr": "L’application redimensionne en 224 × 224 et divise par 255, exactement comme le notebook : le modèle reçoit des images comparables à celles de l’entraînement.",
+        "en": "The app resizes to 224 × 224 and divides by 255, exactly like the notebook: the model gets images comparable to the training ones."
+      },
+      "alternative": {
+        "fr": "Intégrer la normalisation dans le modèle.",
+        "en": "Building the normalisation into the model."
+      },
+      "tradeoff": {
+        "fr": "Le code de prétraitement existe en deux endroits et doit rester identique.",
+        "en": "The preprocessing code lives in two places and must stay identical."
+      }
+    }
+  ],
+  "limits": {
+    "fr": [
+      "La base MobileNetV2 reste gelée : le modèle n’adapte pas ses caractéristiques aux images OCT.",
+      "L’évaluation ne mesure que la précision globale, sans matrice de confusion ni rappel par classe.",
+      "Aucune augmentation de données pendant l’entraînement.",
+      "L’application ne vérifie pas que l’image déposée est bien une image OCT.",
+      "Dans la démo, les prédictions sont calculées à l’avance par le vrai modèle, sur 9 images du jeu de données."
+    ],
+    "en": [
+      "The MobileNetV2 base stays frozen: the model does not adapt its features to OCT images.",
+      "Evaluation measures only overall accuracy, with no confusion matrix or per-class recall.",
+      "No data augmentation during training.",
+      "The app does not check that the dropped image really is an OCT scan.",
+      "In the demo, predictions are computed beforehand by the real model, on 9 images from the dataset."
+    ]
+  },
+  "next": {
+    "fr": [
+      "Dégeler les dernières couches de MobileNetV2 avec un faible taux d’apprentissage.",
+      "Mesurer le rappel par classe et tracer une matrice de confusion.",
+      "Montrer, avec Grad-CAM, les zones de l’image qui ont guidé la prédiction."
+    ],
+    "en": [
+      "Unfreeze the last MobileNetV2 layers with a low learning rate.",
+      "Measure per-class recall and plot a confusion matrix.",
+      "Show, with Grad-CAM, the parts of the image that drove the prediction."
+    ]
+  }
+}

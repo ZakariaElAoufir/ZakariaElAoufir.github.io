@@ -1,0 +1,1 @@
+Modèle de deep learning qui classe des images OCT de la rétine en quatre catégories (CNV, DME, DRUSEN, NORMAL), par apprentissage par transfert à partir de MobileNetV2. Entraîné sur plus de 76 000 images, il atteint 89,5 % de précision sur le jeu de test ; une application Streamlit permet de l’utiliser sur une image.

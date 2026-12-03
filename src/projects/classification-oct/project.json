@@ -1,0 +1,76 @@
+{
+  "order": 6,
+  "published": true,
+  "type": "academique",
+  "period": {
+    "fr": "2025 – 2026",
+    "en": "2025 – 2026"
+  },
+  "title": {
+    "fr": "Classification d’images OCT de la rétine",
+    "en": "Retinal OCT image classification"
+  },
+  "shortTitle": {
+    "fr": "Classification OCT",
+    "en": "OCT classification"
+  },
+  "repo": "https://github.com/ZakariaElAoufir/oct-retina-classification",
+  "stack": [
+    "Python",
+    "TensorFlow",
+    "Keras",
+    "MobileNetV2",
+    "Streamlit"
+  ],
+  "hasDemo": true,
+  "thumbnail": "./media/thumbnail.png",
+  "detail": {
+    "problem": {
+      "fr": "L’OCT produit des coupes de la rétine que l’ophtalmologiste lit pour repérer des maladies comme l’œdème maculaire diabétique ou la DMLA. Les examens sont nombreux : un premier tri automatique peut aider à les prioriser.",
+      "en": "OCT produces cross-sections of the retina that ophthalmologists read to spot diseases such as diabetic macular oedema or AMD. Scans are numerous: a first automatic triage can help prioritise them."
+    },
+    "does": {
+      "fr": "Le modèle classe une image OCT en CNV, DME, DRUSEN ou NORMAL. Il réutilise MobileNetV2, pré-entraîné sur ImageNet, et n’entraîne qu’une tête de classification. Une application Streamlit affiche la classe prédite et la probabilité de chaque classe.",
+      "en": "The model classifies an OCT image as CNV, DME, DRUSEN or NORMAL. It reuses MobileNetV2, pre-trained on ImageNet, and trains only a classification head. A Streamlit app shows the predicted class and the probability of each class."
+    },
+    "role": {
+      "fr": "Projet académique réalisé seul : préparation des données dans Google Colab, entraînement et évaluation du modèle, puis application Streamlit.",
+      "en": "Academic project built on my own: data preparation in Google Colab, model training and evaluation, then the Streamlit app."
+    },
+    "gallery": [
+      {
+        "image": "./media/shot-predict.png",
+        "title": {
+          "fr": "Une prédiction",
+          "en": "A prediction"
+        },
+        "text": {
+          "fr": "Une image déposée dans l’application : la classe prédite, sa confiance et la probabilité de chaque classe.",
+          "en": "An image dropped into the app: the predicted class, its confidence and the probability of each class."
+        }
+      },
+      {
+        "image": "./media/shot-hood.png",
+        "title": {
+          "fr": "Sous le capot",
+          "en": "Under the hood"
+        },
+        "text": {
+          "fr": "Les étapes du traitement, la réponse du modèle comparée à l’étiquette du jeu de données, et les résultats de l’entraînement.",
+          "en": "The processing steps, the model’s answer checked against the dataset label, and the training results."
+        }
+      },
+      {
+        "image": "./media/shot-error.png",
+        "title": {
+          "fr": "Une erreur du modèle",
+          "en": "A model error"
+        },
+        "text": {
+          "fr": "Une image DRUSEN prise pour NORMAL : la démo montre aussi les limites du modèle.",
+          "en": "A DRUSEN image taken for NORMAL: the demo also shows the model’s limits."
+        }
+      }
+    ]
+  }
+}
