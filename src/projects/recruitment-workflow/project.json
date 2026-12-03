@@ -1,0 +1,76 @@
+{
+  "order": 7,
+  "published": true,
+  "type": "personnel",
+  "period": {
+    "fr": "2026",
+    "en": "2026"
+  },
+  "title": {
+    "fr": "Automatisation du suivi des candidatures",
+    "en": "Recruitment workflow automation"
+  },
+  "shortTitle": {
+    "fr": "Automatisation RH",
+    "en": "HR automation"
+  },
+  "repo": "https://github.com/ZakariaElAoufir/recruitment-workflow-automation",
+  "stack": [
+    "JavaScript",
+    "Google Apps Script",
+    "Google Sheets",
+    "Make",
+    "Zapier"
+  ],
+  "hasDemo": true,
+  "thumbnail": "./media/thumbnail.png",
+  "detail": {
+    "problem": {
+      "fr": "Une équipe de recrutement reçoit ses candidatures par formulaire. Les trier, répondre à chacun dans sa langue et prévenir le bon recruteur prend du temps, et les erreurs de saisie passent inaperçues.",
+      "en": "A recruiting team receives its applications through a form. Sorting them, answering each candidate in their language and notifying the right recruiter takes time, and input mistakes go unnoticed."
+    },
+    "does": {
+      "fr": "Un script Apps Script traite chaque nouvelle candidature du Google Sheet : il la vérifie, repère les doublons et la qualifie selon l’expérience demandée. Make envoie ensuite la réponse au candidat et prévient le recruteur, tandis que Zapier alerte les RH à chaque erreur.",
+      "en": "An Apps Script script processes each new application in the Google Sheet: it checks it, spots duplicates and qualifies it against the required experience. Make then sends the reply to the candidate and notifies the recruiter, while Zapier alerts HR on each error."
+    },
+    "role": {
+      "fr": "Projet personnel réalisé seul : script Apps Script, scénario Make à cinq branches, Zap d’alerte et tableau de bord dans la feuille.",
+      "en": "Personal project built on my own: Apps Script code, a five-branch Make scenario, an alert Zap and a dashboard in the sheet."
+    },
+    "gallery": [
+      {
+        "image": "./media/shot-sheet.png",
+        "title": {
+          "fr": "La feuille traitée",
+          "en": "The processed sheet"
+        },
+        "text": {
+          "fr": "Chaque candidature reçoit son statut et sa date de traitement, en une seule écriture.",
+          "en": "Each application gets its status and processing date, in a single write."
+        }
+      },
+      {
+        "image": "./media/shot-make.png",
+        "title": {
+          "fr": "Le scénario Make",
+          "en": "The Make scenario"
+        },
+        "text": {
+          "fr": "Le routeur envoie chaque candidature vers sa branche : réponse en français ou en anglais, poste fermé, avis au recruteur.",
+          "en": "The router sends each application down its branch: reply in French or English, closed position, notice to the recruiter."
+        }
+      },
+      {
+        "image": "./media/shot-retry.png",
+        "title": {
+          "fr": "Une panne de Make",
+          "en": "A Make outage"
+        },
+        "text": {
+          "fr": "Le script réessaie deux fois, puis consigne l’échec au Journal, et Zapier alerte les RH.",
+          "en": "The script retries twice, then logs the failure in the Journal, and Zapier alerts HR."
+        }
+      }
+    ]
+  }
+}

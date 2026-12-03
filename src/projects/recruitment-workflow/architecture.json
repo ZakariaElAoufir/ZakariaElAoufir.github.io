@@ -1,0 +1,442 @@
+{
+  "overview": {
+    "width": 1300,
+    "height": 470,
+    "nodeHeight": 96,
+    "nodeWidth": 240,
+    "nodes": [
+      {
+        "id": "form",
+        "x": 10,
+        "y": 40,
+        "logo": "document",
+        "title": {
+          "fr": "Google Forms",
+          "en": "Google Forms"
+        },
+        "subtitle": {
+          "fr": "le candidat postule",
+          "en": "the candidate applies"
+        }
+      },
+      {
+        "id": "sheet",
+        "x": 330,
+        "y": 40,
+        "logo": "database",
+        "title": {
+          "fr": "Google Sheets",
+          "en": "Google Sheets"
+        },
+        "subtitle": {
+          "fr": "candidatures, postes",
+          "en": "applications, positions"
+        }
+      },
+      {
+        "id": "script",
+        "x": 650,
+        "y": 40,
+        "logo": "javascript",
+        "title": {
+          "fr": "Apps Script",
+          "en": "Apps Script"
+        },
+        "subtitle": {
+          "fr": "vérifie, qualifie, journalise",
+          "en": "checks, qualifies, logs"
+        }
+      },
+      {
+        "id": "make",
+        "x": 970,
+        "y": 40,
+        "logo": "bolt",
+        "title": {
+          "fr": "Make",
+          "en": "Make"
+        },
+        "subtitle": {
+          "fr": "webhook, routeur, 5 branches",
+          "en": "webhook, router, 5 branches"
+        }
+      },
+      {
+        "id": "journal",
+        "x": 330,
+        "y": 300,
+        "logo": "filter",
+        "title": {
+          "fr": "Journal",
+          "en": "Journal"
+        },
+        "subtitle": {
+          "fr": "une ligne par erreur",
+          "en": "one row per error"
+        }
+      },
+      {
+        "id": "zapier",
+        "x": 650,
+        "y": 300,
+        "logo": "filter",
+        "title": {
+          "fr": "Zapier",
+          "en": "Zapier"
+        },
+        "subtitle": {
+          "fr": "nouvelle ligne au Journal",
+          "en": "new Journal row"
+        }
+      },
+      {
+        "id": "gmail",
+        "x": 970,
+        "y": 300,
+        "logo": "mail",
+        "title": {
+          "fr": "Gmail",
+          "en": "Gmail"
+        },
+        "subtitle": {
+          "fr": "candidat, recruteur, RH",
+          "en": "candidate, recruiter, HR"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "from": "form",
+        "to": "sheet",
+        "path": "M250 88H330",
+        "label": {
+          "fr": "réponse",
+          "en": "answer"
+        },
+        "labelX": 290,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "sheet",
+        "to": "script",
+        "path": "M570 88H650",
+        "label": {
+          "fr": "menu, horaire",
+          "en": "menu, hourly"
+        },
+        "labelX": 610,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "script",
+        "to": "make",
+        "path": "M890 88H970",
+        "label": {
+          "fr": "POST JSON",
+          "en": "POST JSON"
+        },
+        "labelX": 930,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "make",
+        "to": "gmail",
+        "path": "M1090 136V300",
+        "label": {
+          "fr": "réponse, avis",
+          "en": "reply, notice"
+        },
+        "labelX": 1160,
+        "labelY": 220,
+        "once": false
+      },
+      {
+        "from": "script",
+        "to": "journal",
+        "path": "M700 136C700 220 450 210 450 300",
+        "label": {
+          "fr": "erreurs",
+          "en": "errors"
+        },
+        "labelX": 560,
+        "labelY": 230,
+        "once": false
+      },
+      {
+        "from": "journal",
+        "to": "zapier",
+        "path": "M570 348H650",
+        "label": {
+          "fr": "relevé",
+          "en": "polling"
+        },
+        "labelX": 610,
+        "labelY": 320,
+        "once": true
+      },
+      {
+        "from": "zapier",
+        "to": "gmail",
+        "path": "M890 348H970",
+        "label": {
+          "fr": "alerte",
+          "en": "alert"
+        },
+        "labelX": 930,
+        "labelY": 320,
+        "once": false
+      }
+    ],
+    "caption": {
+      "fr": "Le script lit la feuille, écrit les statuts et sépare les deux suites : les candidatures valides partent vers Make, les erreurs vers le Journal, que Zapier surveille. En pointillés : Zapier relève le Journal à intervalles, sans appel direct du script.",
+      "en": "The script reads the sheet, writes the statuses and splits the two paths: valid applications go to Make, errors to the Journal, which Zapier watches. Dashed: Zapier polls the Journal at intervals, without any direct call from the script."
+    }
+  },
+  "stack": [
+    {
+      "name": {
+        "fr": "Script",
+        "en": "Script"
+      },
+      "items": [
+        {
+          "name": "Google Apps Script",
+          "logo": "javascript",
+          "note": {
+            "fr": "JavaScript, moteur V8",
+            "en": "JavaScript, V8 runtime"
+          }
+        },
+        {
+          "name": "LockService, PropertiesService",
+          "logo": "javascript",
+          "note": {
+            "fr": "verrou et secret hors du code",
+            "en": "lock and secret kept out of the code"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Données",
+        "en": "Data"
+      },
+      "items": [
+        {
+          "name": "Google Forms",
+          "logo": "document",
+          "note": {
+            "fr": "saisie des candidatures",
+            "en": "application input"
+          }
+        },
+        {
+          "name": "Google Sheets",
+          "logo": "database",
+          "note": {
+            "fr": "5 onglets, tableau de bord en formules",
+            "en": "5 tabs, dashboard in formulas"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Automatisation",
+        "en": "Automation"
+      },
+      "items": [
+        {
+          "name": "Make",
+          "logo": "bolt",
+          "note": {
+            "fr": "webhook et routeur filtré",
+            "en": "webhook and filtered router"
+          }
+        },
+        {
+          "name": "Zapier",
+          "logo": "filter",
+          "note": {
+            "fr": "alerte sur nouvelle ligne",
+            "en": "alert on new row"
+          }
+        },
+        {
+          "name": "Gmail",
+          "logo": "mail",
+          "note": {
+            "fr": "e-mails FR et EN",
+            "en": "FR and EN e-mails"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "traitement",
+      "title": {
+        "fr": "Le traitement d’une candidature",
+        "en": "Processing an application"
+      },
+      "caption": {
+        "fr": "Chaque candidature sans statut suit le même chemin. Une erreur ne bloque pas les autres : elle devient le statut de la ligne et part au Journal.",
+        "en": "Each application without a status follows the same path. An error does not block the others: it becomes the row’s status and goes to the Journal."
+      }
+    },
+    {
+      "id": "reessais",
+      "title": {
+        "fr": "Les réessais vers Make",
+        "en": "Retries towards Make"
+      },
+      "caption": {
+        "fr": "Seules les réponses 429 et 5xx sont réessayées, avec une attente qui double. Une autre erreur HTTP est consignée tout de suite.",
+        "en": "Only 429 and 5xx answers are retried, with a wait that doubles. Any other HTTP error is logged straight away."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "title": {
+        "fr": "Le script décide, Make envoie",
+        "en": "The script decides, Make sends"
+      },
+      "why": {
+        "fr": "Toutes les règles (validation, doublons, qualification) sont dans le code, testables ; Make ne fait que router et envoyer les e-mails, qu’on modifie sans toucher au script.",
+        "en": "All the rules (validation, duplicates, qualification) live in the code, where they can be tested; Make only routes and sends the e-mails, which can change without touching the script."
+      },
+      "alternative": {
+        "fr": "Tout faire dans Make avec des filtres.",
+        "en": "Doing everything in Make with filters."
+      },
+      "tradeoff": {
+        "fr": "Deux outils à maintenir au lieu d’un.",
+        "en": "Two tools to maintain instead of one."
+      }
+    },
+    {
+      "title": {
+        "fr": "Un secret hors du code",
+        "en": "A secret kept out of the code"
+      },
+      "why": {
+        "fr": "L’URL du webhook Make est lue dans les propriétés du script : le code peut être public sans permettre à quiconque de déclencher le scénario.",
+        "en": "The Make webhook URL is read from the script properties: the code can be public without letting anyone trigger the scenario."
+      },
+      "alternative": {
+        "fr": "Écrire l’URL dans Config.js.",
+        "en": "Writing the URL in Config.js."
+      },
+      "tradeoff": {
+        "fr": "Une étape de configuration de plus à l’installation.",
+        "en": "One more configuration step at install time."
+      }
+    },
+    {
+      "title": {
+        "fr": "Un verrou contre les exécutions en double",
+        "en": "A lock against double runs"
+      },
+      "why": {
+        "fr": "LockService empêche le menu et le déclencheur horaire de traiter les mêmes lignes en même temps, ce qui enverrait deux e-mails.",
+        "en": "LockService stops the menu and the hourly trigger from processing the same rows at once, which would send two e-mails."
+      },
+      "alternative": {
+        "fr": "Compter sur le statut déjà écrit.",
+        "en": "Relying on the status already written."
+      },
+      "tradeoff": {
+        "fr": "Une exécution qui arrive pendant une autre est simplement ignorée.",
+        "en": "A run that starts during another is simply skipped."
+      }
+    },
+    {
+      "title": {
+        "fr": "Des réessais ciblés",
+        "en": "Targeted retries"
+      },
+      "why": {
+        "fr": "Une panne passagère de Make (429, 5xx) mérite un nouvel essai, pas une erreur de requête : 3 tentatives au plus, avec une attente qui double.",
+        "en": "A temporary Make outage (429, 5xx) deserves another try, a bad request does not: 3 attempts at most, with a wait that doubles."
+      },
+      "alternative": {
+        "fr": "Réessayer toutes les erreurs, ou aucune.",
+        "en": "Retrying every error, or none."
+      },
+      "tradeoff": {
+        "fr": "Une exécution peut durer quelques secondes de plus.",
+        "en": "A run can take a few seconds longer."
+      }
+    },
+    {
+      "title": {
+        "fr": "Des colonnes repérées par leur en-tête",
+        "en": "Columns found by their header"
+      },
+      "why": {
+        "fr": "Le script cherche chaque colonne par son nom : on peut ajouter ou déplacer des colonnes dans la feuille sans casser le traitement.",
+        "en": "The script looks each column up by its name: columns can be added or moved in the sheet without breaking the processing."
+      },
+      "alternative": {
+        "fr": "Des numéros de colonne fixes.",
+        "en": "Fixed column numbers."
+      },
+      "tradeoff": {
+        "fr": "Renommer un en-tête casse le script, avec un message clair.",
+        "en": "Renaming a header breaks the script, with a clear message."
+      }
+    },
+    {
+      "title": {
+        "fr": "Une écriture groupée et des métriques",
+        "en": "A grouped write and metrics"
+      },
+      "why": {
+        "fr": "Statuts et dates sont écrits en un seul appel, bien plus rapide qu’une écriture par ligne, et chaque exécution ajoute ses chiffres à l’onglet Exécutions, qui nourrit le tableau de bord.",
+        "en": "Statuses and dates are written in a single call, far faster than one write per row, and each run adds its figures to the Exécutions tab, which feeds the dashboard."
+      },
+      "alternative": {
+        "fr": "Écrire chaque cellule au fil du traitement.",
+        "en": "Writing each cell as processing goes."
+      },
+      "tradeoff": {
+        "fr": "Les deux colonnes doivent rester côte à côte.",
+        "en": "The two columns must stay side by side."
+      }
+    }
+  ],
+  "limits": {
+    "fr": [
+      "La vérification de l’e-mail se limite à la présence d’un @.",
+      "L’identifiant d’une candidature vient de son numéro de ligne : trier la feuille le changerait.",
+      "Zapier relève le Journal à intervalles : l’alerte n’est pas instantanée.",
+      "Les tests sont des fonctions lancées à la main dans l’éditeur, qui affichent leurs résultats sans les vérifier.",
+      "Dans la démo, Make, Zapier et Gmail sont reconstitués, et le texte des e-mails aussi."
+    ],
+    "en": [
+      "E-mail checking is limited to the presence of an @.",
+      "An application’s id comes from its row number: sorting the sheet would change it.",
+      "Zapier polls the Journal at intervals: the alert is not instant.",
+      "The tests are functions run by hand in the editor, which print their results without checking them.",
+      "In the demo, Make, Zapier and Gmail are rebuilt, and so is the text of the e-mails."
+    ]
+  },
+  "next": {
+    "fr": [
+      "Vérifier le format complet de l’e-mail.",
+      "Donner à chaque candidature un identifiant stable, écrit dans la feuille.",
+      "Transformer les fonctions de test en vrais tests automatisés, lancés avec clasp."
+    ],
+    "en": [
+      "Check the full e-mail format.",
+      "Give each application a stable id, written in the sheet.",
+      "Turn the test functions into real automated tests, run with clasp."
+    ]
+  }
+}

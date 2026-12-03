@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant S as Apps Script
+  participant M as Webhook Make
+  participant J as Journal
+  S->>M: POST JSON (tentative 1)
+  M-->>S: 503
+  Note over S: attente 1 s
+  S->>M: POST JSON (tentative 2)
+  M-->>S: 503
+  Note over S: attente 2 s
+  S->>M: POST JSON (tentative 3)
+  alt réponse 2xx
+    M-->>S: 200, e-mails envoyés
+  else toujours en panne
+    M-->>S: 503
+    S->>J: « Envoi Make échoué après 3 tentatives »
+  end

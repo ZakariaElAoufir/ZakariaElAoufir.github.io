@@ -1,0 +1,15 @@
+flowchart TD
+  A[Application without status] --> B{E-mail filled in<br/>and contains an @?}
+  B -->|no| X[Status = error<br/>Journal row, Zapier alert]
+  B -->|yes| C{Known position?}
+  C -->|no| X
+  C -->|yes| D{Same e-mail and position<br/>on a row above?}
+  D -->|yes| E[Doublon]
+  D -->|no| F{Position closed?}
+  F -->|yes| G[Poste fermé]
+  F -->|no| H{Experience ≥ minimum?}
+  H -->|yes| I[Qualifié]
+  H -->|no| J[À examiner]
+  G --> K[POST to Make]
+  I --> K
+  J --> K

@@ -1,0 +1,1 @@
+Recruitment workflow automation: a Google Apps Script script checks, deduplicates and qualifies each application received through a form, Make replies to the candidate in their language and notifies the recruiter, and Zapier alerts HR on each error. Retries during outages, a lock against double runs and a dashboard in the sheet.

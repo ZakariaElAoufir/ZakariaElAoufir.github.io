@@ -1,0 +1,1 @@
+Automatisation du suivi des candidatures : un script Google Apps Script vérifie, dédoublonne et qualifie chaque candidature reçue par formulaire, Make répond au candidat dans sa langue et prévient le recruteur, et Zapier alerte les RH à chaque erreur. Réessais en cas de panne, verrou contre les exécutions en double et tableau de bord dans la feuille.

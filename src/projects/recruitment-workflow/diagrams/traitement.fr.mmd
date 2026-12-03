@@ -1,0 +1,15 @@
+flowchart TD
+  A[Candidature sans statut] --> B{E-mail rempli<br/>et contient un @ ?}
+  B -->|non| X[Statut = erreur<br/>ligne au Journal, alerte Zapier]
+  B -->|oui| C{Poste connu ?}
+  C -->|non| X
+  C -->|oui| D{Même e-mail et même poste<br/>sur une ligne plus haute ?}
+  D -->|oui| E[Doublon]
+  D -->|non| F{Poste fermé ?}
+  F -->|oui| G[Poste fermé]
+  F -->|non| H{Expérience ≥ minimum ?}
+  H -->|oui| I[Qualifié]
+  H -->|non| J[À examiner]
+  G --> K[POST vers Make]
+  I --> K
+  J --> K
