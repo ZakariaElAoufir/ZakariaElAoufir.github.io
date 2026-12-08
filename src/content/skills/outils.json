@@ -21,6 +21,18 @@
     {
       "name": "VS Code",
       "logo": "vscode"
+    },
+    {
+      "name": "Google Sheets",
+      "logo": "googlesheets"
+    },
+    {
+      "name": "Make",
+      "logo": "make"
+    },
+    {
+      "name": "Zapier",
+      "logo": "zapier"
     }
   ]
 }
