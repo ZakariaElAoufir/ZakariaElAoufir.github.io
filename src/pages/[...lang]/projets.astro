@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import SkillButton from '../../components/project/SkillButton.astro';
 import { projectText, publishedProjects } from '../../lib/projects';
 import { langPaths, localePath, pick, toLang, useTranslations, type Key } from '../../i18n/utils';
 
@@ -57,6 +58,7 @@ const rows = await Promise.all((await publishedProjects()).map(async project => 
                 {data.repo
                   ? <a class="btn small ghost" href={data.repo}><Icon name="code" />{t('projects.code')}</a>
                   : <span class="private"><Icon name="lock" />{t('projects.private')}</span>}
+                {data.skill && <SkillButton lang={lang} href={data.skill} />}
               </div>
             </div>
           </article>

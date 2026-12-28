@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import SkillButton from '../project/SkillButton.astro';
 import { publishedProjects } from '../../lib/projects';
 import { localePath, pick, useTranslations, type Lang } from '../../i18n/utils';
 
@@ -34,6 +35,7 @@ const projectsPage = localePath(lang, '/projets/');
               {data.repo
                 ? <a href={data.repo}><Icon name="code" />{t('projects.code')}</a>
                 : <span class="private"><Icon name="lock" />{t('projects.private')}</span>}
+              {data.skill && <SkillButton lang={lang} href={data.skill} plain />}
             </div>
           </div>
         </article>
@@ -70,7 +72,8 @@ const projectsPage = localePath(lang, '/projets/');
   h3 { font: 600 22px/1.2 var(--text); margin: 10px 0; }
   .body > p:not(.years) { color: var(--ash); font-size: 16px; }
   .chips { margin-top: 16px; }
-  .links { margin-top: auto; padding-top: 22px; }
+  .links { margin-top: auto; padding-top: 22px; gap: 12px 14px; }
+  .links :global(a) { gap: 5px; }
   .all { display: flex; justify-content: center; margin-top: 56px; }
   @media (max-width: 960px) {
     .towers { grid-template-columns: minmax(0, 1fr); }

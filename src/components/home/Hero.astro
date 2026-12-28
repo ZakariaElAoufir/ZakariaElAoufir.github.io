@@ -9,13 +9,15 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = (await getEntry('profile', 'profile'))!.data;
+// **words** between double asterisks are shown in bold
+const summary = pick(p.summary, lang).split('**');
 ---
 <section class="hero instant">
   <div>
     <p class="role reveal" style="--d:100ms">{pick(p.role, lang)}</p>
     <h1 class="reveal" style="--d:220ms"><span>{p.firstName}</span><span>{p.lastName}</span></h1>
     <p class="status px-frame reveal" style="--d:400ms"><i></i>{pick(p.status, lang)}</p>
-    <p class="summary reveal" style="--d:500ms">{pick(p.summary, lang)}</p>
+    <p class="summary reveal" style="--d:500ms">{summary.map((part, i) => i % 2 ? <strong>{part}</strong> : part)}</p>
     <div class="actions reveal" style="--d:600ms">
       <a class="btn" href={localePath(lang, '/projets/')}>{t('home.seeProjects')}<Icon name="arrow" /></a>
       <a class="btn ghost" href={t('cv.file')} download><Icon name="download" />{t('cv.download')}</a>
@@ -40,7 +42,8 @@ const p = (await getEntry('profile', 'profile'))!.data;
   .status { display: inline-flex; align-items: center; gap: 12px; padding: 9px 16px; background: var(--raise); font-size: 15px; }
   .status i { width: 9px; height: 9px; background: var(--accent-text); animation: blink 1.6s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .25; } }
-  .summary { max-width: 54ch; margin: 22px 0 32px; font-size: 18px; }
+  .summary { max-width: 66ch; margin: 22px 0 32px; font-size: 18px; }
+  .summary strong { font-weight: 700; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; }
   .socials { display: flex; gap: 22px; margin-top: 30px; font-size: 15px; }
   .socials a { display: inline-flex; align-items: center; gap: 8px; color: var(--ash); transition: color .2s; }
@@ -51,8 +54,21 @@ const p = (await getEntry('profile', 'profile'))!.data;
   .portrait:hover { --frame: var(--accent-text); transform: translate(-4px, -4px); }
   .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 22%; }
 
+  /* the description must be readable without scrolling: on short screens the name and the margins shrink first */
+  @media (min-width: 961px) {
+    .hero { padding-top: clamp(88px, 13svh, 130px); padding-bottom: clamp(24px, 7svh, 80px); }
+    h1 { font-size: clamp(52px, min(8.4vw, 14svh), 132px); margin: clamp(10px, 2svh, 18px) 0 clamp(14px, 3svh, 30px); }
+  }
+  /* phones: a small portrait beside the role and status, then the name and the description at full width */
   @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; padding-top: 110px; }
-    .portrait { order: -1; width: min(200px, 60%); margin: 10px 0 12px 8px; }
+    .hero { grid-template: "photo role" auto "photo status" auto "name name" auto "text text" auto "actions actions" auto "socials socials" auto / auto 1fr; align-content: start; align-items: center; gap: 0 16px; padding-top: 80px; }
+    .hero > div { display: contents; }
+    .portrait { grid-area: photo; width: clamp(80px, 20vw, 170px); padding: 6px; margin: 0 0 0 4px; }
+    .role { grid-area: role; align-self: end; font-size: clamp(13px, 3.7vw, 17px); }
+    .status { grid-area: status; justify-self: start; align-self: start; gap: 8px; margin-top: 8px; padding: 5px 10px; font-size: clamp(13px, 3.5vw, 15px); }
+    h1 { grid-area: name; font-size: clamp(42px, 13.4vw, 110px); margin: 14px 0 10px; }
+    .summary { grid-area: text; margin: 0 0 24px; font-size: clamp(14px, 4.05vw, 18px); line-height: 1.45; text-shadow: 0 0 2px var(--night), 0 0 8px var(--night); }
+    .actions { grid-area: actions; }
+    .socials { grid-area: socials; }
   }
 </style>

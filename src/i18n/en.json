@@ -43,6 +43,8 @@
   "projects.demo": "Demo",
   "projects.architecture": "Architecture",
   "projects.code": "Code",
+  "projects.skill": "Skill",
+  "projects.skillLabel": "Skill for Claude made from this project, on GitHub",
   "projects.private": "Private repository",
   "projects.seeDemo": "See the demo",
   "certifications.title": "Certifications",

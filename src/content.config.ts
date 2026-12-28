@@ -86,6 +86,8 @@ const projects = defineCollection({
     shortTitle: localized,
     card: z.object({ title: localized, summary: localized, stack: z.array(z.string()) }).optional(),
     repo: z.string().url().nullable(),
+    /** Repository of the Claude skill made from the project, if there is one. */
+    skill: z.string().url().optional(),
     stack: z.array(z.string()).min(1),
     hasDemo: z.boolean().default(false),
     /** A picture of the demo, shown on the cards and the projects list. */

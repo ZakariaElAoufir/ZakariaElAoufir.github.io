@@ -1,6 +1,7 @@
 ---
 // Top of a project's demo and architecture pages: breadcrumb, title, type and date, Demo | Architecture tabs, code link.
 import Icon from '../Icon.astro';
+import SkillButton from './SkillButton.astro';
 import type { Project } from '../../lib/projects';
 import { localePath, pick, useTranslations, type Key, type Lang } from '../../i18n/utils';
 
@@ -22,9 +23,12 @@ const tabs = [
   </div>
   <nav class="tabs reveal" style="--d:240ms">
     {tabs.map(tab => <a class="tab" href={tab.href} aria-current={tab.key === current ? 'page' : undefined}><Icon name={tab.icon} />{tab.label}</a>)}
-    {data.repo
-      ? <a class="btn small ghost code" href={data.repo}><Icon name="code" />{t('projects.code')}</a>
-      : <span class="private code"><Icon name="lock" />{t('projects.private')}</span>}
+    <div class="code">
+      {data.skill && <SkillButton lang={lang} href={data.skill} />}
+      {data.repo
+        ? <a class="btn small ghost" href={data.repo}><Icon name="code" />{t('projects.code')}</a>
+        : <span class="private"><Icon name="lock" />{t('projects.private')}</span>}
+    </div>
   </nav>
 </div>
 
@@ -42,6 +46,6 @@ const tabs = [
   .tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 14px; font: 700 16px/1 var(--display); text-transform: uppercase; background: var(--deep); clip-path: var(--pix); color: var(--ash); transition: background .2s, color .2s; }
   .tab[aria-current] { background: var(--accent); color: var(--ivory); box-shadow: inset 0 -4px 0 var(--accent-dark); }
   .tab:hover:not([aria-current]) { color: var(--ivory); background: var(--raise); }
-  .code { margin-left: auto; }
+  .code { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
   @media (max-width: 960px) { .code { margin-left: 0; } }
 </style>
