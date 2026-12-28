@@ -1,7 +1,7 @@
 // The recruitment pipeline of Zakaria Corp, replayed in the page: the form, the sheet and its script, Make, Zapier and Gmail.
 import { useEffect, useReducer, useRef, useState, type ReactElement } from 'react';
 import {
-  createEngine, dashboard, pending, processApplications, submitForm,
+  createEngine, dashboard, pending, processApplications, STATUS_PENDING, submitForm,
   type Answer, type Engine, type MakeRun, type Route, type Step
 } from './logic';
 import { strings } from './strings';
@@ -20,18 +20,21 @@ const URLS: Record<View, string> = {
   gmail: 'mail.google.com/mail/u/0/#sent'
 };
 const PRESETS: Answer[] = [
-  { name: 'Amina Rahal', email: 'amina.rahal@example.com', position: 'Technicien CVC', language: 'FR', experience: 4 },
-  { name: 'Oliver Brown', email: 'oliver.brown@example.com', position: 'Spécialiste automatisation TI', language: 'ENG', experience: 1 },
-  { name: 'Karim Haddad', email: 'karim.haddad.example.com', position: 'Technicien CVC', language: 'FR', experience: 3 },
-  { name: 'Léa Moreau', email: 'lea.moreau@example.com', position: 'Data analyst', language: 'FR', experience: 2 },
-  { name: 'Nadia Bennani', email: 'nadia.bennani@example.com', position: 'Technicien CVC', language: 'FR', experience: 5 }
+  { name: 'Amina Rahal', email: 'amina.rahal@example.com', position: 'Technicien CVC', language: 'FR', experience: '4' },
+  { name: 'Oliver Brown', email: 'oliver.brown@example.com', position: 'Spécialiste automatisation TI', language: 'ENG', experience: '1' },
+  { name: 'Karim Haddad', email: 'karim.haddad.example.com', position: 'Technicien CVC', language: 'FR', experience: '3' },
+  { name: 'Léa Moreau', email: 'lea.moreau@example.com', position: 'Data analyst', language: 'FR', experience: '2' },
+  { name: 'Nadia Bennani', email: 'nadia.bennani@example.com', position: 'Technicien CVC', language: 'FR', experience: '5' },
+  { name: 'Hugo Petit', email: 'hugo.petit@example.com', position: 'Technicien CVC', language: 'FR', experience: '2,5 années' },
+  { name: 'Salma Idrissi', email: 'salma.idrissi@example.com', position: 'Technicien CVC', language: 'FR', experience: '6 mois' },
+  { name: 'Paul <a href="https://lien.example">Cliquez ici</a>', email: 'paul@example.com', position: 'Technicien CVC', language: 'FR', experience: '3' }
 ];
-const EMPTY: Answer = { name: '', email: '', position: '', language: 'FR', experience: 0 };
+const EMPTY: Answer = { name: '', email: '', position: '', language: 'FR', experience: '' };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const stamp = (t: number) => { const d = new Date(t); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
 const clock = (t: number) => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-const statusClass = (s: string) => s === 'Qualifié' ? 'ok' : s === 'À examiner' ? 'review' : s === 'Poste fermé' ? 'closed' : s === 'Doublon' ? 'dup' : s ? 'err' : '';
+const statusClass = (s: string) => s === 'Qualifié' ? 'ok' : s === 'À examiner' ? 'review' : s === 'Poste fermé' ? 'closed' : s === 'Doublon' ? 'dup' : s === STATUS_PENDING ? 'wait' : s ? 'err' : '';
 const Icon = ({ name }: { name: string }) => <svg className="i" aria-hidden="true"><use href={`/icons.svg#${name}`} /></svg>;
 
 export default function RwaDemo({ lang }: Props) {
@@ -115,7 +118,7 @@ export default function RwaDemo({ lang }: Props) {
                     <button onClick={() => { setMore(false); run('hourly'); }}>{t.hourly}<small>{t.hourlyHint}</small></button>
                   </section>
                   <section><h4>{t.sections[1]}</h4>
-                    {PRESETS.map((p, i) => <button key={i} onClick={() => { setMore(false); preset(p); }}>{t.presetNames[i]}<small>{p.email} · {p.position}</small></button>)}
+                    {PRESETS.map((p, i) => <button key={i} onClick={() => { setMore(false); preset(p); }}>{t.presetNames[i]}<small>{p.position} · {p.experience}{/^\d+$/.test(p.experience) ? ` ${t.years(Number(p.experience))}` : ''}</small></button>)}
                   </section>
                   <section><h4>{t.sections[2]}</h4>
                     <label><input type="checkbox" checked={e.makeDown} onChange={ev => { e.makeDown = ev.target.checked; refresh(); }} /> {t.makeDown}</label>
@@ -144,10 +147,10 @@ export default function RwaDemo({ lang }: Props) {
 
       <section className="hood" aria-live="polite">
         <h2>{t.hoodTitle}</h2>
-        <p>{!e.last ? t.hoodIdle : e.last.processed === 0 ? t.hoodNothing : t.hoodLast(e.last.processed, e.last.sent, e.last.errors, e.last.alerts, e.last.retries)}</p>
+        <p>{!e.last ? t.hoodIdle : e.last.processed === 0 ? t.hoodNothing : t.hoodLast(e.last.processed, e.last.sent, e.last.alerts, e.last.waiting, e.last.retries)}</p>
         <div className="pipe">
           {t.stages.map(([title, what], i) => (
-            <div key={title} className={`stage${hot && i > 0 ? ' hot' : ''}${i >= 4 && e.last?.errors ? ' alarm' : ''}`}><h3>{title}</h3><b>{totals[i]}</b><p>{what}</p></div>
+            <div key={title} className={`stage${hot && i > 0 ? ' hot' : ''}${i >= 4 && e.last?.alerts ? ' alarm' : ''}`}><h3>{title}</h3><b>{totals[i]}</b><p>{what}</p></div>
           ))}
         </div>
         <h2 className="try-title">{t.tryTitle}</h2>
@@ -162,8 +165,8 @@ export default function RwaDemo({ lang }: Props) {
 
 // ---------------------------------------------------------------- Google Forms
 function FormView({ e, form, setForm, sent, onSent }: { e: Engine; form: Answer; setForm: (a: Answer) => void; sent: string | null; onSent: (id: string) => void }) {
-  const set = (k: keyof Answer, v: string | number) => setForm({ ...form, [k]: v });
-  const submit = () => { if (!form.name.trim()) return; onSent(submitForm(e, { ...form, experience: Number(form.experience) || 0 })); setForm(EMPTY); };
+  const set = (k: keyof Answer, v: string) => setForm({ ...form, [k]: v });
+  const submit = () => { if (!form.name.trim()) return; onSent(submitForm(e, form)); setForm(EMPTY); };
   return (
     <div className="gf" lang="fr">
       <div className="gf-card head"><h1>Candidature – Zakaria Corp</h1><p>Postulez à l’une de nos offres. Vous recevrez une réponse par e-mail.</p><small>* Indique une question obligatoire</small></div>
@@ -178,7 +181,7 @@ function FormView({ e, form, setForm, sent, onSent }: { e: Engine; form: Answer;
           <fieldset className="gf-card"><legend>Langue / Language <em>*</em></legend>
             {['FR', 'ENG'].map(l => <label key={l} className="gf-radio"><input type="radio" name="lang" checked={form.language === l} onChange={() => set('language', l)} />{l}</label>)}
           </fieldset>
-          <label className="gf-card"><span>Années d'expérience <em>*</em></span><input type="number" min={0} max={40} value={form.experience} onChange={ev => set('experience', ev.target.value)} /></label>
+          <label className="gf-card"><span>Années d'expérience <em>*</em></span><input required value={form.experience} onChange={ev => set('experience', ev.target.value)} placeholder="Votre réponse" /></label>
           <div className="gf-actions"><button className="gf-submit">Envoyer</button><button type="button" className="gf-link" onClick={() => setForm(EMPTY)}>Effacer le formulaire</button></div>
         </form>
       )}
@@ -486,7 +489,7 @@ function MakeView({ e }: { e: Engine }) {
             {tab !== 'diagram' && (
               <div className="mk-list">
                 {tab === 'incomplete' || e.make.length === 0
-                  ? <p className="none">{tab === 'incomplete' ? 'No incomplete executions. When Make is down, the webhook never receives the bundle: the failure stays on the Apps Script side.' : 'No executions yet. Process the applications in the sheet.'}</p>
+                  ? <p className="none">{tab === 'incomplete' ? 'No incomplete executions. When Make is down, the webhook never receives the bundle: the application waits in the sheet and goes out on the next run.' : 'No executions yet. Process the applications in the sheet.'}</p>
                   : <table><thead><tr><th>Date</th><th>Status</th><th>Duration</th><th>Operations</th><th>Data transfer</th><th>Bundle</th></tr></thead>
                       <tbody>{e.make.map(r => <tr key={r.id} onClick={() => pick(r.id)}><td>{makeDate(r.at)}</td><td><span className="ok">Success</span></td><td>{r.routes.length} s</td><td>{ops(r)}</td><td>{bytes(r)} B</td><td>{r.payload.id} · {r.payload.decision}</td></tr>)}</tbody></table>}
               </div>

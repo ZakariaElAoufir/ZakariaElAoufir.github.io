@@ -1,5 +1,5 @@
 flowchart TD
-  A[Application without status] --> B{E-mail filled in<br/>and contains an @?}
+  A[Application without status<br/>or waiting to be sent] --> B{E-mail filled in<br/>and contains an @?}
   B -->|no| X[Status = error<br/>Journal row, Zapier alert]
   B -->|yes| C{Known position?}
   C -->|no| X
@@ -7,9 +7,12 @@ flowchart TD
   D -->|yes| E[Doublon]
   D -->|no| F{Position closed?}
   F -->|yes| G[Poste fermé]
-  F -->|no| H{Experience ≥ minimum?}
+  F -->|no| H{Experience readable<br/>and ≥ minimum?}
   H -->|yes| I[Qualifié]
   H -->|no| J[À examiner]
-  G --> K[POST to Make]
+  G --> K[Texts cleaned,<br/>POST to Make]
   I --> K
   J --> K
+  K --> L{Make answers?}
+  L -->|yes| M[Status written]
+  L -->|no| N[En attente d’envoi<br/>goes out on the next run]

@@ -1,5 +1,5 @@
 flowchart TD
-  A[Candidature sans statut] --> B{E-mail rempli<br/>et contient un @ ?}
+  A[Candidature sans statut<br/>ou en attente d’envoi] --> B{E-mail rempli<br/>et contient un @ ?}
   B -->|non| X[Statut = erreur<br/>ligne au Journal, alerte Zapier]
   B -->|oui| C{Poste connu ?}
   C -->|non| X
@@ -7,9 +7,12 @@ flowchart TD
   D -->|oui| E[Doublon]
   D -->|non| F{Poste fermé ?}
   F -->|oui| G[Poste fermé]
-  F -->|non| H{Expérience ≥ minimum ?}
+  F -->|non| H{Expérience lisible<br/>et ≥ minimum ?}
   H -->|oui| I[Qualifié]
   H -->|non| J[À examiner]
-  G --> K[POST vers Make]
+  G --> K[Textes nettoyés,<br/>POST vers Make]
   I --> K
   J --> K
+  K --> L{Make répond ?}
+  L -->|oui| M[Statut écrit]
+  L -->|non| N[En attente d’envoi<br/>repart au passage suivant]

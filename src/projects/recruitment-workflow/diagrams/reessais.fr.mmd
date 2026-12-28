@@ -14,4 +14,5 @@ sequenceDiagram
   else toujours en panne
     M-->>S: 503
     S->>J: « Envoi Make échoué après 3 tentatives »
+    Note over S: statut « En attente d’envoi »,<br/>nouvel envoi au passage suivant
   end

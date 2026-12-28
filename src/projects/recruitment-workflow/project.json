@@ -1,6 +1,7 @@
 {
   "order": 7,
   "published": true,
+  "featured": true,
   "type": "personnel",
   "period": {
     "fr": "2026",
@@ -14,7 +15,24 @@
     "fr": "Automatisation RH",
     "en": "HR automation"
   },
+  "card": {
+    "title": {
+      "fr": "Suivi des candidatures automatisé",
+      "en": "Automated application tracking"
+    },
+    "summary": {
+      "fr": "Un script vérifie et qualifie chaque candidature, Make répond au candidat et prévient le recruteur, Zapier signale les erreurs.",
+      "en": "A script checks and qualifies each application, Make replies to the candidate and notifies the recruiter, Zapier reports errors."
+    },
+    "stack": [
+      "Apps Script",
+      "Google Sheets",
+      "Make",
+      "Zapier"
+    ]
+  },
   "repo": "https://github.com/ZakariaElAoufir/recruitment-workflow-automation",
+  "skill": "https://github.com/ZakariaElAoufir/recruitment-intake",
   "stack": [
     "JavaScript",
     "Google Apps Script",
@@ -45,8 +63,8 @@
           "en": "The processed sheet"
         },
         "text": {
-          "fr": "Chaque candidature reçoit son statut et sa date de traitement, en une seule écriture.",
-          "en": "Each application gets its status and processing date, in a single write."
+          "fr": "Chaque candidature reçoit son statut et sa date de traitement, juste après son envoi.",
+          "en": "Each application gets its status and processing date, right after it is sent."
         }
       },
       {
@@ -67,8 +85,8 @@
           "en": "A Make outage"
         },
         "text": {
-          "fr": "Le script réessaie deux fois, puis consigne l’échec au Journal, et Zapier alerte les RH.",
-          "en": "The script retries twice, then logs the failure in the Journal, and Zapier alerts HR."
+          "fr": "Le script réessaie deux fois, puis garde la candidature en attente : elle repart au passage suivant, et Zapier alerte les RH.",
+          "en": "The script retries twice, then keeps the application waiting: it goes out on the next run, and Zapier alerts HR."
         }
       }
     ]
