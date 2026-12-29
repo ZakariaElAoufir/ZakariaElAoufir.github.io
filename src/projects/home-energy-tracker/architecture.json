@@ -1,7 +1,8 @@
 {
   "overview": {
-    "width": 1520,
+    "width": 1670,
     "height": 926,
+    "nodeWidth": 230,
     "nodes": [
       {
         "id": "client",
@@ -19,7 +20,7 @@
       },
       {
         "id": "kc",
-        "x": 340,
+        "x": 370,
         "y": 40,
         "logo": "keycloak",
         "title": {
@@ -33,7 +34,7 @@
       },
       {
         "id": "gw",
-        "x": 340,
+        "x": 370,
         "y": 230,
         "logo": "gateway",
         "title": {
@@ -47,7 +48,7 @@
       },
       {
         "id": "user",
-        "x": 660,
+        "x": 720,
         "y": 40,
         "logo": "springboot",
         "title": {
@@ -61,7 +62,7 @@
       },
       {
         "id": "device",
-        "x": 660,
+        "x": 720,
         "y": 230,
         "logo": "springboot",
         "title": {
@@ -75,7 +76,7 @@
       },
       {
         "id": "ing",
-        "x": 660,
+        "x": 720,
         "y": 420,
         "logo": "springboot",
         "title": {
@@ -89,7 +90,7 @@
       },
       {
         "id": "insight",
-        "x": 660,
+        "x": 720,
         "y": 610,
         "logo": "springboot",
         "title": {
@@ -103,7 +104,7 @@
       },
       {
         "id": "ollama",
-        "x": 660,
+        "x": 720,
         "y": 800,
         "logo": "ollama",
         "title": {
@@ -117,7 +118,7 @@
       },
       {
         "id": "mysql",
-        "x": 980,
+        "x": 1070,
         "y": 40,
         "logo": "mysql",
         "title": {
@@ -131,7 +132,7 @@
       },
       {
         "id": "kafka",
-        "x": 980,
+        "x": 1070,
         "y": 420,
         "logo": "kafka",
         "title": {
@@ -145,7 +146,7 @@
       },
       {
         "id": "alert",
-        "x": 980,
+        "x": 1070,
         "y": 610,
         "logo": "springboot",
         "title": {
@@ -159,7 +160,7 @@
       },
       {
         "id": "mail",
-        "x": 980,
+        "x": 1070,
         "y": 800,
         "logo": "mail",
         "title": {
@@ -173,7 +174,7 @@
       },
       {
         "id": "prom",
-        "x": 1300,
+        "x": 1420,
         "y": 40,
         "logo": "prometheus",
         "title": {
@@ -187,7 +188,7 @@
       },
       {
         "id": "grafana",
-        "x": 1300,
+        "x": 1420,
         "y": 230,
         "logo": "grafana",
         "title": {
@@ -201,7 +202,7 @@
       },
       {
         "id": "usage",
-        "x": 1300,
+        "x": 1420,
         "y": 420,
         "logo": "springboot",
         "title": {
@@ -215,7 +216,7 @@
       },
       {
         "id": "influx",
-        "x": 1300,
+        "x": 1420,
         "y": 610,
         "logo": "influxdb",
         "title": {
@@ -228,232 +229,236 @@
         }
       }
     ],
+    "caption": {
+      "fr": "Toutes les requêtes passent par l'API Gateway, qui vérifie le jeton auprès de Keycloak. Les relevés circulent par Kafka : usage-service les agrège dans InfluxDB, et alert-service envoie un e-mail quand un seuil est dépassé. Survolez un bloc pour voir ses liens.",
+      "en": "Every request goes through the API Gateway, which checks the token with Keycloak. Readings travel through Kafka: usage-service aggregates them in InfluxDB, and alert-service sends an e-mail when a threshold is exceeded. Point at a block to see its links."
+    },
     "wires": [
       {
         "from": "client",
         "to": "gw",
-        "path": "M220 278H340",
+        "path": "M250 278H370",
         "label": {
           "fr": "HTTP + JWT",
           "en": "HTTP + JWT"
         },
-        "labelX": 280.0,
+        "labelX": 310,
         "labelY": 258,
         "once": false
       },
       {
         "from": "gw",
         "to": "kc",
-        "path": "M440 230V136",
+        "path": "M485 230V136",
         "label": {
           "fr": "vérifie le jeton",
           "en": "checks the token"
         },
-        "labelX": 440,
+        "labelX": 485,
         "labelY": 183.0,
         "once": false
       },
       {
         "from": "gw",
         "to": "user",
-        "path": "M540 248H620V88H660",
+        "path": "M600 248H680V88H720",
         "label": {
           "fr": "/api/v1/user",
           "en": "/api/v1/user"
         },
-        "labelX": 620,
+        "labelX": 680,
         "labelY": 168.0,
         "once": false
       },
       {
         "from": "gw",
         "to": "device",
-        "path": "M540 278H660",
+        "path": "M600 278H720",
         "label": {
           "fr": "/device",
           "en": "/device"
         },
-        "labelX": 580.0,
+        "labelX": 640,
         "labelY": 262,
         "once": false
       },
       {
         "from": "gw",
         "to": "ing",
-        "path": "M540 308H620V468H660",
+        "path": "M600 308H680V468H720",
         "label": {
           "fr": "/api/v1/\ningestion",
           "en": "/api/v1/\ningestion"
         },
-        "labelX": 620,
+        "labelX": 680,
         "labelY": 388.0,
         "once": false
       },
       {
         "from": "gw",
         "to": "insight",
-        "path": "M480 326V658H660",
+        "path": "M525 326V658H720",
         "label": {
           "fr": "/api/v1/\ninsight",
           "en": "/api/v1/\ninsight"
         },
-        "labelX": 480,
+        "labelX": 525,
         "labelY": 532.0,
         "once": false
       },
       {
         "from": "user",
         "to": "mysql",
-        "path": "M860 88H980",
+        "path": "M950 88H1070",
         "label": {
           "fr": "JPA, Flyway",
           "en": "JPA, Flyway"
         },
-        "labelX": 920.0,
+        "labelX": 1010,
         "labelY": 70,
         "once": false
       },
       {
         "from": "device",
         "to": "mysql",
-        "path": "M860 278H1120V136",
+        "path": "M950 278H1225V136",
         "label": {
           "fr": "JPA",
           "en": "JPA"
         },
-        "labelX": 910,
+        "labelX": 1000,
         "labelY": 262,
         "once": false
       },
       {
         "from": "ing",
         "to": "kafka",
-        "path": "M860 468H980",
+        "path": "M950 468H1070",
         "label": {
           "fr": "publie\nenergy-usage",
           "en": "publishes\nenergy-usage"
         },
-        "labelX": 920.0,
+        "labelX": 1010,
         "labelY": 434,
         "once": false
       },
       {
         "from": "kafka",
         "to": "usage",
-        "path": "M1180 450H1300",
+        "path": "M1300 450H1420",
         "label": {
           "fr": "energy-usage",
           "en": "energy-usage"
         },
-        "labelX": 1240.0,
+        "labelX": 1360,
         "labelY": 432,
         "once": false
       },
       {
         "from": "usage",
         "to": "kafka",
-        "path": "M1300 486H1180",
+        "path": "M1420 486H1300",
         "label": {
           "fr": "energy-alerts",
           "en": "energy-alerts"
         },
-        "labelX": 1240.0,
+        "labelX": 1360,
         "labelY": 506,
         "once": false
       },
       {
         "from": "usage",
         "to": "influx",
-        "path": "M1400 516V610",
+        "path": "M1535 516V610",
         "label": {
           "fr": "écrit, somme 1 h",
           "en": "writes, sums 1 h"
         },
-        "labelX": 1400,
+        "labelX": 1535,
         "labelY": 563.0,
         "once": false
       },
       {
         "from": "usage",
         "to": "device",
-        "path": "M1330 420V370H760V326",
+        "path": "M1465 420V370H835V326",
         "label": {
           "fr": "propriétaire de l'appareil",
           "en": "device owner"
         },
-        "labelX": 1030.0,
+        "labelX": 1135,
         "labelY": 370,
         "once": false
       },
       {
         "from": "usage",
         "to": "user",
-        "path": "M1380 420V342H1040V170H800V136",
+        "path": "M1515 420V342H1145V170H875V136",
         "label": {
           "fr": "seuil, e-mail",
           "en": "threshold, e-mail"
         },
-        "labelX": 920.0,
+        "labelX": 1010,
         "labelY": 170,
         "once": false
       },
       {
         "from": "kafka",
         "to": "alert",
-        "path": "M1080 516V610",
+        "path": "M1185 516V610",
         "label": {
           "fr": "energy-alerts",
           "en": "energy-alerts"
         },
-        "labelX": 1080,
+        "labelX": 1185,
         "labelY": 563.0,
         "once": false
       },
       {
         "from": "alert",
         "to": "mail",
-        "path": "M1080 706V800",
+        "path": "M1185 706V800",
         "label": {
           "fr": "e-mail",
           "en": "e-mail"
         },
-        "labelX": 1080,
+        "labelX": 1185,
         "labelY": 753.0,
         "once": false
       },
       {
         "from": "insight",
         "to": "usage",
-        "path": "M820 610V546H1400V516",
+        "path": "M895 610V546H1535V516",
         "label": {
           "fr": "conso. des 3 jours",
           "en": "usage over 3 days"
         },
-        "labelX": 900.0,
+        "labelX": 990,
         "labelY": 546,
         "once": false
       },
       {
         "from": "insight",
         "to": "ollama",
-        "path": "M760 706V800",
+        "path": "M835 706V800",
         "label": {
           "fr": "prompt",
           "en": "prompt"
         },
-        "labelX": 760,
+        "labelX": 835,
         "labelY": 753.0,
         "once": false
       },
       {
         "from": "grafana",
         "to": "prom",
-        "path": "M1400 230V136",
+        "path": "M1535 230V136",
         "label": {
           "fr": "PromQL",
           "en": "PromQL"
         },
-        "labelX": 1400,
+        "labelX": 1535,
         "labelY": 183.0,
         "once": false
       }

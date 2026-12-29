@@ -158,6 +158,10 @@
         }
       }
     ],
+    "caption": {
+      "fr": "Chaque technologie du projet et ce qu'elle échange avec les autres. Trait plein : à chaque question ; pointillés : une seule fois, à l'indexation. Survolez un bloc pour voir ses liens.",
+      "en": "Every technology of the project and what it exchanges with the others. Solid line: for every question; dashed: only once, at indexing. Point at a block to see its links."
+    },
     "wires": [
       {
         "from": "user",

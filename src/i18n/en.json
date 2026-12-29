@@ -74,7 +74,7 @@
   "arch.stack": "Stack",
   "arch.choices": "Technical choices",
   "arch.limitsAndNext": "Limits and next steps",
-  "arch.overviewCaption": "Every technology of the project and what it exchanges with the others. Solid line: for every question; dashed: only once, at indexing. Point at a block to see its links.",
+  "arch.overviewCaption": "Every technology of the project and what it exchanges with the others. Point at a block to see its links.",
   "arch.overviewTitle": "{name} overview: every technology and its links",
   "arch.zoom": "Enlarge",
   "arch.close": "Close",

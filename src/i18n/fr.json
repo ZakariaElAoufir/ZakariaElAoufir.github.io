@@ -74,7 +74,7 @@
   "arch.stack": "Stack",
   "arch.choices": "Choix techniques",
   "arch.limitsAndNext": "Limites et suites",
-  "arch.overviewCaption": "Chaque technologie du projet et ce qu'elle échange avec les autres. Trait plein : à chaque question ; pointillés : une seule fois, à l'indexation. Survolez un bloc pour voir ses liens.",
+  "arch.overviewCaption": "Chaque technologie du projet et ce qu'elle échange avec les autres. Survolez un bloc pour voir ses liens.",
   "arch.overviewTitle": "Vue d'ensemble de {name} : chaque technologie et ses liens",
   "arch.zoom": "Agrandir",
   "arch.close": "Fermer",

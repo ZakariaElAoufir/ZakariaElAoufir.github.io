@@ -21,7 +21,7 @@
       },
       {
         "id": "colab",
-        "x": 330,
+        "x": 390,
         "y": 40,
         "logo": "python",
         "title": {
@@ -35,7 +35,7 @@
       },
       {
         "id": "train",
-        "x": 650,
+        "x": 770,
         "y": 40,
         "logo": "vectors",
         "title": {
@@ -63,7 +63,7 @@
       },
       {
         "id": "app",
-        "x": 330,
+        "x": 390,
         "y": 270,
         "logo": "streamlit",
         "title": {
@@ -77,7 +77,7 @@
       },
       {
         "id": "model",
-        "x": 650,
+        "x": 770,
         "y": 270,
         "logo": "document",
         "title": {
@@ -94,60 +94,60 @@
       {
         "from": "data",
         "to": "colab",
-        "path": "M260 88H330",
+        "path": "M260 88H390",
         "label": {
           "fr": "kagglehub",
           "en": "kagglehub"
         },
-        "labelX": 295,
+        "labelX": 325,
         "labelY": 60,
         "once": false
       },
       {
         "from": "colab",
         "to": "train",
-        "path": "M580 88H650",
+        "path": "M640 88H770",
         "label": {
           "fr": "fit, 4 époques",
           "en": "fit, 4 epochs"
         },
-        "labelX": 615,
+        "labelX": 705,
         "labelY": 60,
         "once": false
       },
       {
         "from": "train",
         "to": "model",
-        "path": "M775 136V270",
+        "path": "M895 136V270",
         "label": {
           "fr": "model.save",
           "en": "model.save"
         },
-        "labelX": 840,
+        "labelX": 960,
         "labelY": 203,
         "once": true
       },
       {
         "from": "user",
         "to": "app",
-        "path": "M260 318H330",
+        "path": "M260 318H390",
         "label": {
           "fr": "image",
           "en": "image"
         },
-        "labelX": 295,
+        "labelX": 325,
         "labelY": 290,
         "once": false
       },
       {
         "from": "model",
         "to": "app",
-        "path": "M650 318H580",
+        "path": "M770 318H640",
         "label": {
           "fr": "load_model",
           "en": "load_model"
         },
-        "labelX": 615,
+        "labelX": 705,
         "labelY": 290,
         "once": false
       }
