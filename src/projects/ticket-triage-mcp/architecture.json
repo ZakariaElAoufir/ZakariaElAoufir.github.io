@@ -1,0 +1,475 @@
+{
+  "overview": {
+    "width": 1330,
+    "height": 480,
+    "nodeHeight": 96,
+    "nodeWidth": 260,
+    "nodes": [
+      {
+        "id": "user",
+        "x": 10,
+        "y": 40,
+        "logo": "user",
+        "title": {
+          "fr": "Utilisateur",
+          "en": "User"
+        },
+        "subtitle": {
+          "fr": "décide de tout",
+          "en": "decides everything"
+        }
+      },
+      {
+        "id": "panel",
+        "x": 400,
+        "y": 40,
+        "logo": "react",
+        "title": {
+          "fr": "Panneau de revue",
+          "en": "Review panel"
+        },
+        "subtitle": {
+          "fr": "React, dans le chat",
+          "en": "React, inside the chat"
+        }
+      },
+      {
+        "id": "server",
+        "x": 790,
+        "y": 170,
+        "logo": "mcp",
+        "title": {
+          "fr": "Serveur MCP",
+          "en": "MCP server"
+        },
+        "subtitle": {
+          "fr": "TypeScript, Node.js",
+          "en": "TypeScript, Node.js"
+        }
+      },
+      {
+        "id": "assistant",
+        "x": 400,
+        "y": 300,
+        "logo": "bolt",
+        "title": {
+          "fr": "Assistant IA",
+          "en": "AI assistant"
+        },
+        "subtitle": {
+          "fr": "lit et propose",
+          "en": "reads and proposes"
+        }
+      },
+      {
+        "id": "db",
+        "x": 1060,
+        "y": 340,
+        "logo": "sqlite",
+        "title": {
+          "fr": "SQLite",
+          "en": "SQLite"
+        },
+        "subtitle": {
+          "fr": "tickets, historique",
+          "en": "tickets, history"
+        }
+      },
+      {
+        "id": "github",
+        "x": 1060,
+        "y": 10,
+        "logo": "github",
+        "title": {
+          "fr": "GitHub",
+          "en": "GitHub"
+        },
+        "subtitle": {
+          "fr": "issues du dépôt",
+          "en": "repository issues"
+        }
+      }
+    ],
+    "wires": [
+      {
+        "from": "user",
+        "to": "panel",
+        "path": "M270 88H400",
+        "label": {
+          "fr": "clic",
+          "en": "click"
+        },
+        "labelX": 335,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "panel",
+        "to": "server",
+        "path": "M660 88H860V170",
+        "label": {
+          "fr": "décision + jeton",
+          "en": "decision + token"
+        },
+        "labelX": 760,
+        "labelY": 60,
+        "once": false
+      },
+      {
+        "from": "user",
+        "to": "assistant",
+        "path": "M140 136V348H400",
+        "label": {
+          "fr": "demande",
+          "en": "request"
+        },
+        "labelX": 265,
+        "labelY": 320,
+        "once": false
+      },
+      {
+        "from": "assistant",
+        "to": "server",
+        "path": "M660 348H860V266",
+        "label": {
+          "fr": "proposition",
+          "en": "proposal"
+        },
+        "labelX": 760,
+        "labelY": 376,
+        "once": false
+      },
+      {
+        "from": "server",
+        "to": "db",
+        "path": "M980 266V388H1060",
+        "label": {
+          "fr": "applique",
+          "en": "applies"
+        },
+        "labelX": 1015,
+        "labelY": 416,
+        "once": false
+      },
+      {
+        "from": "server",
+        "to": "github",
+        "path": "M980 170V58H1060",
+        "label": {
+          "fr": "publie",
+          "en": "publishes"
+        },
+        "labelX": 1010,
+        "labelY": 30,
+        "once": false
+      }
+    ],
+    "caption": {
+      "fr": "Deux chemins mènent au serveur. L'assistant peut lire et proposer. Seul le panneau reçoit le jeton qui permet d'appliquer une proposition, et il ne l'envoie que lorsque l'utilisateur clique.",
+      "en": "Two paths lead to the server. The assistant can read and propose. Only the panel receives the token that applies a proposal, and it sends it only when the user clicks."
+    }
+  },
+  "stack": [
+    {
+      "name": {
+        "fr": "Serveur",
+        "en": "Server"
+      },
+      "items": [
+        {
+          "name": "TypeScript",
+          "logo": "typescript",
+          "note": {
+            "fr": "mode strict, vérifié en CI",
+            "en": "strict mode, checked in CI"
+          }
+        },
+        {
+          "name": "Node.js 22",
+          "logo": "nodejs",
+          "note": {
+            "fr": "SQLite intégré, aucun paquet natif",
+            "en": "built-in SQLite, no native package"
+          }
+        },
+        {
+          "name": "SDK MCP 2",
+          "logo": "mcp",
+          "note": {
+            "fr": "outils, ressources, formulaires",
+            "en": "tools, resources, forms"
+          }
+        },
+        {
+          "name": "Zod 4",
+          "logo": "filter",
+          "note": {
+            "fr": "validation des entrées et des sorties",
+            "en": "input and output validation"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Interface",
+        "en": "Interface"
+      },
+      "items": [
+        {
+          "name": "MCP Apps",
+          "logo": "mcp",
+          "note": {
+            "fr": "panneau affiché par le client",
+            "en": "panel displayed by the client"
+          }
+        },
+        {
+          "name": "React 19",
+          "logo": "react",
+          "note": {
+            "fr": "revue, historique, publication",
+            "en": "review, history, publishing"
+          }
+        },
+        {
+          "name": "Vite",
+          "logo": "bolt",
+          "note": {
+            "fr": "panneau réuni en un seul fichier HTML",
+            "en": "panel bundled in a single HTML file"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Données",
+        "en": "Data"
+      },
+      "items": [
+        {
+          "name": "SQLite",
+          "logo": "sqlite",
+          "note": {
+            "fr": "tickets, historique, décisions",
+            "en": "tickets, history, decisions"
+          }
+        },
+        {
+          "name": "GitHub Issues",
+          "logo": "github",
+          "note": {
+            "fr": "lues au plus une fois par minute",
+            "en": "read at most once a minute"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Qualité",
+        "en": "Quality"
+      },
+      "items": [
+        {
+          "name": "Vitest",
+          "logo": "bolt",
+          "note": {
+            "fr": "le vrai serveur testé par stdio",
+            "en": "the real server tested over stdio"
+          }
+        },
+        {
+          "name": "Biome",
+          "logo": "filter",
+          "note": {
+            "fr": "format et règles de code",
+            "en": "format and lint"
+          }
+        },
+        {
+          "name": "GitHub Actions",
+          "logo": "github",
+          "note": {
+            "fr": "contrôles et version publiée",
+            "en": "checks and releases"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "approbation",
+      "title": {
+        "fr": "Une proposition, de l'assistant à la base",
+        "en": "A proposal, from the assistant to the database"
+      },
+      "caption": {
+        "fr": "Le jeton passe par les métadonnées du résultat, que le client remet au panneau sans les montrer à l'assistant. Il ne sert qu'une fois.",
+        "en": "The token travels in the result's metadata, which the client hands to the panel without showing it to the assistant. It works only once."
+      }
+    },
+    {
+      "id": "client",
+      "title": {
+        "fr": "Selon ce que sait faire le client",
+        "en": "Depending on what the client can do"
+      },
+      "caption": {
+        "fr": "Sans moyen de demander l'accord de l'utilisateur, le serveur reste en lecture seule.",
+        "en": "Without a way to ask for the user's approval, the server stays read-only."
+      }
+    },
+    {
+      "id": "publication",
+      "title": {
+        "fr": "La publication sur GitHub",
+        "en": "Publishing to GitHub"
+      },
+      "caption": {
+        "fr": "Le serveur compare les décisions avec ce qu'il a publié la dernière fois. Un changement annulé avant la publication ne part donc jamais.",
+        "en": "The server compares the decisions with what it last published. A change undone before publishing is therefore never sent."
+      }
+    }
+  ],
+  "choices": [
+    {
+      "title": {
+        "fr": "Un jeton que l'assistant ne reçoit pas",
+        "en": "A token the assistant never receives"
+      },
+      "why": {
+        "fr": "Dans la première version, l'assistant devait demander avant de fusionner, sans que le serveur puisse vérifier. Désormais, une proposition s'applique seulement avec un jeton à usage unique, remis au panneau.",
+        "en": "In the first version, the assistant was told to ask before merging, and the server could not check. Now a proposal applies only with a single-use token, handed to the panel."
+      },
+      "alternative": {
+        "fr": "Faire confiance aux consignes données à l'assistant.",
+        "en": "Trusting the instructions given to the assistant."
+      },
+      "tradeoff": {
+        "fr": "Le client doit garder les métadonnées hors de vue de l'assistant, comme le demande la spécification MCP.",
+        "en": "The client must keep the metadata away from the assistant, as the MCP specification requires."
+      }
+    },
+    {
+      "title": {
+        "fr": "Refuser si le ticket a changé",
+        "en": "Refusing if the ticket changed"
+      },
+      "why": {
+        "fr": "Le serveur compare le ticket avec celui qui était affiché. S'il est différent, l'accord portait sur autre chose et il est refusé.",
+        "en": "The server compares the ticket with the one that was shown. If it differs, the approval was about something else and is refused."
+      },
+      "alternative": {
+        "fr": "Appliquer quand même la dernière décision.",
+        "en": "Applying the latest decision anyway."
+      },
+      "tradeoff": {
+        "fr": "Il faut redemander la proposition.",
+        "en": "The proposal has to be asked for again."
+      }
+    },
+    {
+      "title": {
+        "fr": "Les classements en liste, les fusions une par une",
+        "en": "Classifications in one list, merges one by one"
+      },
+      "why": {
+        "fr": "Approuver 60 classements un par un pousse à cliquer sans lire. Une mauvaise fusion peut cacher un problème, donc chaque paire a sa décision.",
+        "en": "Approving 60 classifications one by one pushes people to click without reading. A wrong merge can hide a problem, so each pair gets its own decision."
+      },
+      "alternative": {
+        "fr": "Le même écran pour tout.",
+        "en": "The same screen for everything."
+      },
+      "tradeoff": {
+        "fr": "Beaucoup de doublons demandent beaucoup de clics.",
+        "en": "Many duplicates take many clicks."
+      }
+    },
+    {
+      "title": {
+        "fr": "Publier est une seconde décision",
+        "en": "Publishing is a second decision"
+      },
+      "why": {
+        "fr": "Approuver enregistre sur l'ordinateur. Envoyer sur GitHub, où d'autres le voient, demande un second clic dans un panneau qui annonce chaque effet.",
+        "en": "Approving saves on the computer. Sending to GitHub, where others see it, takes a second click in a panel that announces each effect."
+      },
+      "alternative": {
+        "fr": "Écrire sur GitHub dès l'approbation.",
+        "en": "Writing to GitHub on approval."
+      },
+      "tradeoff": {
+        "fr": "Une étape de plus, et un écart temporaire entre les deux.",
+        "en": "One more step, and a temporary gap between the two."
+      }
+    },
+    {
+      "title": {
+        "fr": "L'assistant pour le sens, pas un modèle entraîné",
+        "en": "The assistant for meaning, not a trained model"
+      },
+      "why": {
+        "fr": "Classer les paires par mots communs ne place que 2 des 15 vrais doublons dans les 15 premières. Il faut comprendre le problème, ce que fait déjà l'assistant connecté.",
+        "en": "Ranking pairs by shared words puts only 2 of the 15 real duplicates in the top 15. It takes understanding the problem, which the connected assistant already does."
+      },
+      "alternative": {
+        "fr": "Entraîner un petit classifieur, ou une recherche par embeddings.",
+        "en": "Training a small classifier, or embedding search."
+      },
+      "tradeoff": {
+        "fr": "Le résultat dépend du modèle utilisé par le client.",
+        "en": "The result depends on the model used by the client."
+      }
+    },
+    {
+      "title": {
+        "fr": "SQLite intégré à Node.js",
+        "en": "SQLite built into Node.js"
+      },
+      "why": {
+        "fr": "Ni serveur de base de données, ni paquet natif à compiler : l'extension tient dans un seul fichier à installer.",
+        "en": "No database server and no native package to compile: the extension is a single file to install."
+      },
+      "alternative": {
+        "fr": "PostgreSQL, ou un paquet SQLite natif.",
+        "en": "PostgreSQL, or a native SQLite package."
+      },
+      "tradeoff": {
+        "fr": "Node.js 22 signale encore ce module comme expérimental.",
+        "en": "Node.js 22 still labels this module experimental."
+      }
+    }
+  ],
+  "limits": {
+    "fr": [
+      "La détection a été mesurée une seule fois : 15 doublons sur 15, sans fausse alerte, sur 100 tickets fictifs écrits avec l'aide d'une IA. De vrais tickets seraient plus difficiles.",
+      "Un assistant qui a accès aux fichiers de l'ordinateur pourrait modifier la base sans passer par le serveur.",
+      "GitHub ne permet pas de verrouiller une issue : une modification au moment exact de la publication reste possible.",
+      "Le premier chargement s'arrête à 1 000 éléments, demandes de fusion comprises.",
+      "Dans la démo, l'assistant suit des réponses écrites à l'avance, et le dépôt GitHub est inventé."
+    ],
+    "en": [
+      "Detection was measured only once: 15 duplicates out of 15, with no false alarm, on 100 fictional tickets written with AI assistance. Real tickets would be harder.",
+      "An assistant with access to the computer's files could edit the database without going through the server.",
+      "GitHub offers no way to lock an issue: an edit at the exact moment of publishing remains possible.",
+      "The first load stops at 1,000 items, pull requests included.",
+      "In the demo, the assistant follows answers written in advance, and the GitHub repository is invented."
+    ]
+  },
+  "next": {
+    "fr": [
+      "Mesurer la détection plusieurs fois, avec plusieurs modèles.",
+      "La mesurer sur de vraies issues.",
+      "Ajouter une recherche par le sens si les mesures en montrent le besoin."
+    ],
+    "en": [
+      "Measure detection several times, with several models.",
+      "Measure it on real issues.",
+      "Add search by meaning if the measures show a need for it."
+    ]
+  }
+}

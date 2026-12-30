@@ -11,6 +11,10 @@
       "logo": "docker"
     },
     {
+      "name": "GitHub Actions",
+      "logo": "githubactions"
+    },
+    {
       "name": "Kafka",
       "logo": "kafka"
     },

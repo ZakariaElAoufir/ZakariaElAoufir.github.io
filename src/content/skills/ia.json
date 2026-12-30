@@ -7,6 +7,10 @@
   },
   "items": [
     {
+      "name": "MCP",
+      "logo": "mcp"
+    },
+    {
       "name": "RAG",
       "logo": "rag"
     },

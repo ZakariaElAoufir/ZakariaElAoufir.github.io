@@ -23,6 +23,10 @@
       "logo": "vscode"
     },
     {
+      "name": "Vitest",
+      "logo": "vitest"
+    },
+    {
       "name": "Google Sheets",
       "logo": "googlesheets"
     },

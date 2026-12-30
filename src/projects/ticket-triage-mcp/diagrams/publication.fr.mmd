@@ -1,0 +1,13 @@
+flowchart TD
+  A[Décision approuvée<br/>sur l'ordinateur] --> B{Différente de ce qui<br/>est déjà publié ?}
+  B -->|non| N[Rien à envoyer]
+  B -->|oui| C[Affichée dans le panneau<br/>avec ses effets]
+  C --> D{Clic sur Publish ?}
+  D -->|non| W[Reste en attente]
+  D -->|oui| E[Issue relue sur GitHub]
+  E --> F{Texte et état<br/>inchangés ?}
+  F -->|non| G[Non publiée<br/>à relire]
+  F -->|oui| H[Labels ajoutés,<br/>doublon fermé]
+  H --> I{GitHub a répondu ?}
+  I -->|oui| J[Marquée publiée]
+  I -->|non| K[Nouvel essai possible]

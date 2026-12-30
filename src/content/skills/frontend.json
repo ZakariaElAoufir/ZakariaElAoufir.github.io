@@ -15,6 +15,10 @@
       "logo": "react"
     },
     {
+      "name": "Vite",
+      "logo": "vite"
+    },
+    {
       "name": "Java Swing",
       "logo": "window"
     }

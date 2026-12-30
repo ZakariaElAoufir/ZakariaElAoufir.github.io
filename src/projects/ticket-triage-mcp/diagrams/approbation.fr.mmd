@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant A as Assistant IA
+  participant S as Serveur MCP
+  participant P as Panneau
+  participant U as Utilisateur
+  A->>S: propose_merges (paires, raisons)
+  Note over S: règles vérifiées à blanc,<br/>proposition gardée en mémoire
+  S-->>A: « Montré à l'utilisateur, rien n'a changé »
+  S-->>P: tickets + jeton à usage unique
+  P->>U: Is this a duplicate?
+  U->>P: Merge
+  P->>S: resolve_proposal (jeton, approve)
+  alt ticket identique à celui affiché
+    Note over S: fusion et historique<br/>dans une transaction
+    S-->>P: Approved
+  else ticket modifié entre-temps
+    S-->>P: refusé, rien n'est écrit
+  end
+  P-->>A: ce que l'utilisateur a décidé

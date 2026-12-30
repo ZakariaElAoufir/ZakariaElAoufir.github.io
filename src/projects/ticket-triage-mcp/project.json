@@ -1,0 +1,105 @@
+{
+  "order": 3.5,
+  "published": true,
+  "featured": true,
+  "type": "personnel",
+  "period": {
+    "fr": "2026",
+    "en": "2026"
+  },
+  "title": {
+    "fr": "Ticket Triage MCP",
+    "en": "Ticket Triage MCP"
+  },
+  "shortTitle": {
+    "fr": "Ticket Triage MCP",
+    "en": "Ticket Triage MCP"
+  },
+  "card": {
+    "title": {
+      "fr": "Tri de tickets par une IA, sous contrôle humain",
+      "en": "AI ticket triage under human control"
+    },
+    "summary": {
+      "fr": "Un serveur MCP : l'assistant propose un classement ou une fusion, et rien ne change sans l'accord de l'utilisateur.",
+      "en": "An MCP server: the assistant proposes a classification or a merge, and nothing changes without the user's approval."
+    },
+    "stack": [
+      "TypeScript",
+      "MCP",
+      "React",
+      "SQLite"
+    ]
+  },
+  "repo": "https://github.com/ZakariaElAoufir/ticket-triage-mcp",
+  "stack": [
+    "TypeScript",
+    "Node.js",
+    "MCP",
+    "React",
+    "SQLite",
+    "GitHub API"
+  ],
+  "hasDemo": true,
+  "thumbnail": "./media/thumbnail.png",
+  "detail": {
+    "problem": {
+      "fr": "Trier des tickets et repérer ceux qui décrivent le même problème avec d'autres mots prend du temps. Une IA le fait bien, mais une fusion à tort peut cacher le problème d'un client : on ne peut pas la laisser agir seule.",
+      "en": "Sorting tickets and spotting those that report the same problem in other words takes time. An AI does it well, but a wrong merge can hide a customer's problem: it cannot be left to act alone."
+    },
+    "does": {
+      "fr": "Le serveur donne à un assistant IA de quoi lire les tickets et proposer des catégories, des priorités et des fusions. L'utilisateur corrige, accepte ou refuse dans un panneau affiché dans le chat. Chaque changement est enregistré, peut être annulé, et part sur GitHub seulement après un second clic.",
+      "en": "The server gives an AI assistant what it needs to read tickets and propose categories, priorities and merges. The user corrects, accepts or refuses in a panel shown inside the chat. Every change is recorded, can be undone, and reaches GitHub only after a second click."
+    },
+    "role": {
+      "fr": "Projet personnel réalisé seul : serveur MCP en TypeScript, panneau React affiché dans le chat, synchronisation et publication GitHub, extension Claude Desktop, et mesure de la détection des doublons.",
+      "en": "Personal project built on my own: MCP server in TypeScript, React panel shown inside the chat, GitHub sync and publishing, Claude Desktop extension, and a measure of duplicate detection."
+    },
+    "gallery": [
+      {
+        "image": "./media/shot-merge.png",
+        "title": {
+          "fr": "Une fusion proposée",
+          "en": "A proposed merge"
+        },
+        "text": {
+          "fr": "L'assistant explique pourquoi deux tickets décrivent le même problème. Rien n'est fusionné avant le clic.",
+          "en": "The assistant explains why two tickets report the same problem. Nothing is merged before the click."
+        }
+      },
+      {
+        "image": "./media/shot-classify.png",
+        "title": {
+          "fr": "Un classement à corriger",
+          "en": "A classification to correct"
+        },
+        "text": {
+          "fr": "Catégories et priorités se corrigent ligne par ligne, et on peut laisser un ticket de côté.",
+          "en": "Categories and priorities can be corrected row by row, and a ticket can be left out."
+        }
+      },
+      {
+        "image": "./media/shot-refused.png",
+        "title": {
+          "fr": "Une approbation refusée",
+          "en": "A refused approval"
+        },
+        "text": {
+          "fr": "Le ticket a changé depuis la proposition : le serveur refuse, car l'utilisateur avait vu autre chose.",
+          "en": "The ticket changed since the proposal: the server refuses, because the user had seen something else."
+        }
+      },
+      {
+        "image": "./media/shot-publish.png",
+        "title": {
+          "fr": "La publication sur GitHub",
+          "en": "Publishing to GitHub"
+        },
+        "text": {
+          "fr": "Le panneau dit exactement ce qui va changer. Le doublon est fermé et relié à l'original.",
+          "en": "The panel says exactly what will change. The duplicate is closed and linked to the original."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+flowchart TD
+  A[Decision approved<br/>on the computer] --> B{Different from what<br/>is already published?}
+  B -->|no| N[Nothing to send]
+  B -->|yes| C[Shown in the panel<br/>with its effects]
+  C --> D{Click on Publish?}
+  D -->|no| W[Stays waiting]
+  D -->|yes| E[Issue read again on GitHub]
+  E --> F{Text and state<br/>unchanged?}
+  F -->|no| G[Not published<br/>read it again]
+  F -->|yes| H[Labels added,<br/>duplicate closed]
+  H --> I{Did GitHub answer?}
+  I -->|yes| J[Marked as published]
+  I -->|no| K[Can be tried again]

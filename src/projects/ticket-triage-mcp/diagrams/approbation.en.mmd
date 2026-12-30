@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant A as AI assistant
+  participant S as MCP server
+  participant P as Panel
+  participant U as User
+  A->>S: propose_merges (pairs, reasons)
+  Note over S: rules checked in a dry run,<br/>proposal kept in memory
+  S-->>A: “Shown to the user, nothing changed”
+  S-->>P: tickets + single-use token
+  P->>U: Is this a duplicate?
+  U->>P: Merge
+  P->>S: resolve_proposal (token, approve)
+  alt ticket identical to the one shown
+    Note over S: merge and history<br/>in one transaction
+    S-->>P: Approved
+  else ticket changed meanwhile
+    S-->>P: refused, nothing is written
+  end
+  P-->>A: what the user decided

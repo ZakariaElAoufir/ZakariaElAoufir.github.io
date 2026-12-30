@@ -29,6 +29,10 @@
     {
       "name": "FastAPI",
       "logo": "fastapi"
+    },
+    {
+      "name": "Node.js",
+      "logo": "nodejs"
     }
   ]
 }

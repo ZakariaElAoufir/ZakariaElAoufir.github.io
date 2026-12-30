@@ -1,0 +1,11 @@
+flowchart TD
+  A[The assistant proposes a change] --> B{Rules respected?}
+  B -->|no| X[Refusal explained<br/>to the assistant]
+  B -->|yes| C{Does the client show<br/>MCP Apps?}
+  C -->|yes| D[Review panel<br/>with corrections]
+  C -->|no| E{Does the client show<br/>forms?}
+  E -->|yes| F[Form<br/>one box per decision]
+  E -->|no| G[Read-only<br/>nothing is changed]
+  D --> H[The user decides]
+  F --> H
+  H --> I[Change written<br/>to the history]
