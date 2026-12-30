@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import SkillButton from '../../components/project/SkillButton.astro';
 import { projectText, publishedProjects } from '../../lib/projects';
+import { fold, techIds, technologiesOf, type Category } from '../../lib/project-filter';
 import { langPaths, localePath, pick, toLang, useTranslations, type Key } from '../../i18n/utils';
 
 export const getStaticPaths = langPaths;
@@ -12,31 +13,70 @@ const lang = toLang(Astro.params.lang);
 const t = useTranslations(lang);
 
 const typeLabel: Record<string, Key> = { stage: 'projects.typeStage', personnel: 'projects.typePersonnel', academique: 'projects.typeAcademique' };
-const rows = await Promise.all((await publishedProjects()).map(async project => ({
-  project,
-  Text: (await render(await projectText(project.id, lang))).Content
-})));
+const rows = await Promise.all((await publishedProjects()).map(async project => {
+  const { data } = project;
+  const entry = await projectText(project.id, lang);
+  // what the search box looks into
+  const text = [pick(data.title, lang), pick(data.shortTitle, lang), t(typeLabel[data.type]), data.company, pick(data.period, lang), ...data.stack, entry.body?.replaceAll('*', '')];
+  return { project, Text: (await render(entry)).Content, text: fold(text.filter(Boolean).join(' ').replace(/\s+/g, ' ')) };
+}));
+const types = ([['', 'projects.allTypes'], ['stage', 'projects.legendStage'], ['personnel', 'projects.legendPersonnel'], ['academique', 'projects.legendAcademique']] as [string, Key][])
+  .map(([id, key]) => ({ id, label: t(key), count: rows.filter(r => !id || r.project.data.type === id).length }));
+const techs = technologiesOf(rows.map(r => r.project.data.stack));
+const menus = (['language', 'backend', 'interface', 'data', 'ai', 'tools'] as Category[])
+  .map(id => ({ label: t(`projects.${id}` as Key), techs: techs.filter(o => o.category === id) }))
+  .filter(m => m.techs.length > 0);
 ---
 <BaseLayout lang={lang} title={t('meta.projectsTitle')} description={t('meta.projectsDescription')}>
   <section class="block intro">
-    <div class="instant">
+    <div class="instant head">
       <h1 class="big reveal">{t('projects.title')}</h1>
       <p class="lead reveal" style="--d:150ms">{t('projects.lead')}</p>
-      <div class="legend reveal" style="--d:250ms">
-        <span class="type stage">{t('projects.legendStage')}</span>
-        <span class="type personnel">{t('projects.legendPersonnel')}</span>
-        <span class="type academique">{t('projects.legendAcademique')}</span>
-      </div>
+      {rows.length > 0 && (
+        <form class="finder reveal" style="--d:250ms" role="search">
+          <div class="sheet">
+          <div class="bar">
+            <label class="field">
+              <Icon name="search" size={19} />
+              <input type="search" aria-label={t('projects.search')} placeholder={t('projects.search')} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+            </label>
+            <button type="button" class="opener" aria-expanded="false" aria-controls="menus">{t('projects.filters')}<b hidden></b><Icon name="chevron" size={16} /></button>
+            <div class="menus" id="menus">
+              <details class="menu" name="filter">
+                <summary>{t('projects.filterType')}<b hidden></b><Icon name="chevron" size={16} /></summary>
+                <div class="drop">
+                  {types.map(o => <label class="opt"><input type="radio" name="type" value={o.id} checked={o.id === ''} data-label={o.label} /><span class="mark round"></span><span>{o.label}</span><small>{o.count}</small></label>)}
+                </div>
+              </details>
+              {menus.map(m => (
+                <details class="menu" name="filter">
+                  <summary>{m.label}<b hidden></b><Icon name="chevron" size={16} /></summary>
+                  <div class="drop">
+                    {m.techs.map(o => <label class="opt"><input type="checkbox" name="tech" value={o.id} data-label={o.name} /><span class="mark"></span><i style={`--logo:url(/logos/${o.logo}.svg)`}></i><span>{o.name}</span><small>{o.count}</small></label>)}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+          <div class="result">
+            <span class="count" role="status" data-one={t('projects.countOne')} data-many={t('projects.countMany')}>{t('projects.countMany', { n: String(rows.length) })}</span>
+            <span class="active"></span>
+            <button type="button" class="clear" data-reset hidden>{t('projects.reset')}</button>
+            <template><button type="button" class="tag" data-remove={t('projects.remove')}><span></span><Icon name="close" size={13} /></button></template>
+          </div>
+          </div>
+        </form>
+      )}
     </div>
 
     {rows.length === 0 && <p class="empty px-frame">{t('projects.empty')}</p>}
 
     <div class="list">
-      {rows.map(({ project: { id, data }, Text }) => {
+      {rows.map(({ project: { id, data }, Text, text }) => {
         const demo = data.hasDemo ? localePath(lang, `/projets/${id}/`) : null;
         const Shot = demo ? 'a' : 'div';
         return (
-          <article class="row px-frame" id={id}>
+          <article class="row px-frame" id={id} data-type={data.type} data-techs={techIds(data.stack).join(' ')} data-text={text}>
             <Shot class="shot reveal from-left" href={demo ?? undefined} aria-label={demo ? `${t('projects.seeDemo')} : ${pick(data.title, lang)}` : undefined}>
               {data.thumbnail ? <Image class="pic" src={data.thumbnail} alt="" widths={[560, 1120]} sizes="(max-width: 960px) 92vw, 40vw" /> : <span class="art"></span>}
               <strong>{pick(data.shortTitle, lang)}</strong>
@@ -65,13 +105,69 @@ const rows = await Promise.all((await publishedProjects()).map(async project => 
         );
       })}
     </div>
+    <div class="none px-frame" hidden>
+      <p>{t('projects.noMatch')}</p>
+      <button type="button" class="btn small" data-reset>{t('projects.reset')}</button>
+    </div>
   </section>
 </BaseLayout>
+
+<script>import '../../scripts/project-filter';</script>
 
 <style>
   .intro { padding-top: 150px; }
   .lead { max-width: 60ch; font-size: 19px; margin-top: -24px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+  /* Search and filters: one quiet bar, a menu per category. Useless without script, so shown only with it. */
+  .head { position: relative; z-index: 2; }
+  .finder { display: none; margin-top: 44px; font-size: 16px; }
+  :global(.js) .finder { display: block; }
+  .sheet, .drop { background: var(--night); --edge: var(--line); box-shadow: 0 -2px 0 0 var(--edge), 0 2px 0 0 var(--edge), -2px 0 0 0 var(--edge), 2px 0 0 0 var(--edge); }
+  .bar { display: flex; align-items: stretch; min-height: 56px; }
+  .field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding-left: 18px; color: var(--ash); cursor: text; }
+  .field:focus-within { color: var(--ivory); box-shadow: inset 0 -2px 0 var(--accent-text); }
+  .field input { flex: 1; min-width: 0; height: 56px; padding: 0 14px 0 0; border: 0; outline: 0; background: none; color: var(--ivory); font: 400 16px/1 var(--text); }
+  .field input::placeholder { color: var(--ash); opacity: 1; }
+  .field input::-webkit-search-cancel-button { appearance: none; width: 12px; height: 12px; cursor: pointer; background: var(--ash); clip-path: polygon(8% 0, 50% 42%, 92% 0, 100% 8%, 58% 50%, 100% 92%, 92% 100%, 50% 58%, 8% 100%, 0 92%, 42% 50%, 0 8%); }
+
+  .menus { display: flex; padding-right: 6px; }
+  .menu { position: relative; }
+  .menu summary, .opener { display: flex; align-items: center; gap: 7px; height: 56px; padding: 0 12px; border: 0; background: none; color: var(--ash); font: 400 16px/1 var(--text); list-style: none; white-space: nowrap; cursor: pointer; transition: color .15s; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary:hover, .menu[open] summary, .menu.on summary, .opener:hover, .opener[aria-expanded="true"] { color: var(--ivory); }
+  .menu.off:not([open]) summary { opacity: .45; }
+  .menu summary:focus-visible, .opener:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -8px; }
+  .menu b, .opener b { color: var(--accent-text); font-weight: 500; }
+  .menu :global(svg), .opener :global(svg) { opacity: .7; transition: transform .2s var(--ease); }
+  .menu[open] summary :global(svg), .opener[aria-expanded="true"] :global(svg) { transform: rotate(180deg); }
+  /* the number of choices takes the place of the arrow, so that nothing moves when one is made */
+  .menu b { width: 17.6px; text-align: center; }
+  .menu.on summary :global(svg) { display: none; }
+  .opener { display: none; }
+
+  .drop { position: absolute; top: calc(100% + 8px); left: 0; min-width: 236px; padding: 8px; }
+  .menu:nth-last-child(-n + 3) .drop { left: auto; right: 0; }
+  .opt { display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 0 10px; color: var(--ash); line-height: 1.2; cursor: pointer; transition: background .15s, color .15s; }
+  .opt:hover { background: var(--deep); color: var(--ivory); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .mark { flex: none; width: 14px; height: 14px; box-shadow: inset 0 0 0 2px var(--line); }
+  .mark.round { border-radius: 50%; }
+  .opt i { flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+  .opt small { margin-left: auto; padding-left: 16px; font-size: 14px; }
+  .opt:has(:checked) { color: var(--ivory); }
+  .opt :checked + .mark { background: var(--accent-text); box-shadow: inset 0 0 0 2px var(--accent-text), inset 0 0 0 4px var(--night); }
+  .opt:has(:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+  .opt:has(:disabled) { opacity: .4; background: none; color: var(--ash); cursor: default; }
+
+  .result { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; min-height: 44px; padding: 5px 18px; border-top: 2px solid var(--deep); color: var(--ash); font-size: 15px; }
+  .active { display: contents; }
+  .tag, .clear { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; border: 0; background: none; color: var(--ivory); font: 400 15px/1 var(--text); cursor: pointer; }
+  .tag :global(svg) { color: var(--ash); }
+  .tag:hover :global(svg), .clear:hover { color: var(--accent-text); }
+  .clear { color: var(--ash); text-decoration: underline; text-underline-offset: 4px; }
+  .tag:focus-visible, .clear:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  .finder [hidden], .row[hidden], .none[hidden] { display: none; }
+  .none { margin-top: 64px; padding: 48px 28px; background: var(--deep); display: grid; justify-items: center; gap: 20px; text-align: center; }
   .empty { margin-top: 64px; padding: 40px; background: var(--deep); text-align: center; color: var(--ash); }
 
   /* one project per row: the picture on the left, everything to read on the right */
@@ -108,6 +204,25 @@ const rows = await Promise.all((await publishedProjects()).map(async project => 
   .text :global(strong) { color: var(--ivory); font-weight: 500; }
   .info .links { margin-top: auto; padding-top: 26px; gap: 12px; }
 
+  /* between a phone and a wide screen: the search on its own line, the menus under it */
+  @media (max-width: 1240px) {
+    .bar { flex-wrap: wrap; }
+    .field { flex-basis: 100%; }
+    .menus { flex: 1; justify-content: space-between; border-top: 2px solid var(--line); padding: 0 6px; }
+  }
+  /* phone: one "Filter" button, and the menus unfold inside the bar */
+  @media (max-width: 760px) {
+    .field { flex: 1 1 0; padding-left: 14px; gap: 10px; }
+    .field input { padding-right: 4px; }
+    .result { padding-inline: 14px; }
+    .opener { display: flex; padding-right: 16px; }
+    .menus { display: none; flex: 1 0 100%; padding: 4px 0; }
+    .opener[aria-expanded="true"] + .menus { display: block; }
+    .menu summary { height: 48px; padding: 0 16px 0 14px; }
+    .menu summary :global(svg), .menu.on b { margin-left: auto; }
+    .menu .drop { position: static; min-width: 0; padding: 0 6px 10px 4px; box-shadow: none; }
+    .opt { min-height: 44px; }
+  }
   @media (max-width: 960px) {
     .row { grid-template-columns: 1fr; }
     .js .reveal.from-left, .js .reveal.from-right { transform: translateY(32px); }
